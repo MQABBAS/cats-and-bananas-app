@@ -1,5 +1,6 @@
 // 🏁 Banana Hill Rally: drive over endless hills, collect coins and Banana Juice,
 // do flips, and don't bonk your head! Upgrade your car in the garage between runs.
+import { backLabel } from '../../hub/nav.js';
 import { FAST } from '../../config.js';
 import { Save } from '../../core/Save.js';
 import { Audio } from '../../core/Audio.js';
@@ -17,6 +18,7 @@ import { drawCar } from './Vehicle.js';
 import { openGarage } from './Garage.js';
 import { RallyHUD } from './RallyHUD.js';
 import { PX_PER_M } from './Terrain.js';
+import { AgeMode } from '../../hub/AgeMode.js';
 
 const DT = 1 / 120;
 const START_X = 220;
@@ -52,6 +54,7 @@ export class RallyScene {
     this.W = worldDef(worldId); this.V = vehicleDef(vehicleId);
     this.look = LOOK[worldId] || LOOK.meadow;
     this.spec = buildSpec(this.V, upLevels(vehicleId), { fuel: Save.data.pets.active === 'turbo' });
+    this.spec.tank *= AgeMode.tune('rally').fuel || 1; // Little mode gets a bigger tank, Pro a smaller one
     this.terrain = terrainFor(this.W);
     const w0 = this.spec.wheels[0];
     this.car = makeCar(this.spec, START_X, this.terrain.height(START_X) - (w0.ly + this.spec.rest + w0.r) - 2);
@@ -67,7 +70,7 @@ export class RallyScene {
     this.cam = { x: this.car.x - 240, y: this.car.y - 260, z: 1.2 };
   }
 
-  back() { this.game.go(this.data.from === 'title' ? 'title' : 'map'); }
+  back() { this.game.go(['title', 'hub'].includes(this.data.from) ? this.data.from : 'map'); }
 
   openGarage() {
     this.state = 'garage';
@@ -291,7 +294,7 @@ export class RallyScene {
       <p class="r-stats">🪙 +${this.coins} &nbsp; 🤸 ${this.flips} flip${this.flips === 1 ? '' : 's'}</p>
       ${res.unlocked.map(w => `<p class="r-reward">🎉 New world open: ${w.icon} ${esc(w.name)}!</p>`).join('')}
       ${res.rewards.map(r => `<p class="r-reward">${esc(r)}</p>`).join('')}
-      <div class="row"><button class="btn green" data-a="again">🔁 Drive again</button><button class="btn" data-a="garage">🔧 Garage</button><button class="btn ghost" data-a="map">${this.data.from === 'title' ? '🏠 Menu' : '🗺️ Map'}</button></div>
+      <div class="row"><button class="btn green" data-a="again">🔁 Drive again</button><button class="btn" data-a="garage">🔧 Garage</button><button class="btn ghost" data-a="map">${backLabel(this.data.from)}</button></div>
     </div></div>`);
     node.addEventListener('click', e => {
       const a = e.target.closest('[data-a]')?.dataset.a;
