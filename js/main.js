@@ -10,14 +10,14 @@ import { TitleScene } from './scenes/TitleScene.js';
 import { CharacterSelectScene } from './scenes/CharacterSelectScene.js';
 import { CustomiseScene } from './scenes/CustomiseScene.js';
 import { NameScene } from './scenes/NameScene.js';
-import { WorldMapScene } from './scenes/WorldMapScene.js';
-import { LevelScene } from './scenes/LevelScene.js';
-import { RewardScene } from './scenes/RewardScene.js';
-import { EndingScene } from './scenes/EndingScene.js';
+import { WorldMapScene } from './games/story/WorldMapScene.js';
+import { LevelScene } from './games/story/LevelScene.js';
+import { RewardScene } from './games/story/RewardScene.js';
+import { EndingScene } from './games/story/EndingScene.js';
 import { HouseScene } from './scenes/HouseScene.js';
-import { StoryScene } from './scenes/StoryScene.js';
-import { BuildScene } from './scenes/BuildScene.js';
-import { RallyScene } from './rally/RallyScene.js';
+import { StoryScene } from './games/story/StoryScene.js';
+import { BuildScene } from './games/build/BuildScene.js';
+import { RallyScene } from './games/rally/RallyScene.js';
 
 // Older browsers: tiny roundRect fallback
 if (!CanvasRenderingContext2D.prototype.roundRect) {
