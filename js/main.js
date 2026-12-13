@@ -1,7 +1,8 @@
 import { CONFIG } from './config.js';
 import { Game } from './core/Game.js';
 import { Input } from './core/Input.js';
-import { Save } from './core/Save.js';
+import { Save, SAVE_KEYS } from './core/Save.js';
+import { Platform } from './platform/Platform.js';
 import { Audio } from './core/Audio.js';
 import { loadData } from './core/Assets.js';
 import { bindTouchControls } from './ui/TouchControls.js';
@@ -33,6 +34,7 @@ if (!CanvasRenderingContext2D.prototype.roundRect) {
 }
 
 async function start() {
+  await Platform.init(SAVE_KEYS);
   Save.load();
   await loadData();
   const game = new Game(document.getElementById('game'));
@@ -55,7 +57,7 @@ async function start() {
   applySettings();
   addEventListener('pointerdown', () => Audio.unlock());
   addEventListener('keydown', () => Audio.unlock());
-  window.CB = { game, Save, Input, CONFIG }; // handy for debugging in the console
+  window.CB = { game, Save, Input, CONFIG, Platform }; // handy for debugging in the console
   game.start();
   await document.fonts?.ready;
   await game.go('title');

@@ -1,5 +1,6 @@
 // 🏁 The rally screen buttons: big GAS and BRAKE pedals (multi-touch), fuel, distance and coins.
 import { Save } from '../../core/Save.js';
+import { Platform } from '../../platform/Platform.js';
 import { el } from '../../ui/UIManager.js';
 
 export class RallyHUD {
@@ -38,7 +39,7 @@ export class RallyHUD {
     for (const b of this.node.querySelectorAll('.pedal')) {
       b.addEventListener('pointerdown', e => {
         e.preventDefault(); b.setPointerCapture?.(e.pointerId); held.set(e.pointerId, b.dataset.p); refresh();
-        if (Save.data.settings.vibration) navigator.vibrate?.(8);
+        if (Save.data.settings.vibration) Platform.haptic('light');
       });
       const up = e => { held.delete(e.pointerId); refresh(); };
       b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
