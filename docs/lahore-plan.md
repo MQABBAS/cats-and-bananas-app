@@ -344,7 +344,7 @@ These come in their own release, **G1 Graphics Max** (about 6–8 h). It ships w
 
 | Release | Contents | Time |
 |---|---|---|
-| L1 | City | About 4–6 h |
+| L1 | City (plus 🏏 Banana Cricket, about 1–1.5 h) | About 5–7.5 h |
 | L1.5 | More Lahore | About 4–5 h |
 | L2 | Careers | About 5–7 h |
 | L3 | Festivals plus the full wedding | About 5–6 h |
@@ -426,7 +426,63 @@ These come in their own release, **G1 Graphics Max** (about 6–8 h). It ships w
      - **Code:** a `ride` command in `js/sim/Commands.js`. The player is attached to a car following a `findPath` route on the road lanes, so the same command works later online.
      - **Test:** a ride to each destination arrives at the right spot, the fare is paid, and the discount works.
    - **🎨 Truck-art painting:** paint a rickshaw panel using a Doodle Lab canvas template, and it shows up on a rickshaw in town.
-   - **🏏 Lane cricket:** a quick batting minigame with the kids, 3 balls.
+   - **🏏 Banana Cricket: a short match with 10 levels** (the user asked). It is played with the lane kids, Ali and Ayesha's cousins, and builds up to a stadium final.
+     - **A short match, about 3–5 minutes:**
+       - each side gets **2 overs** (12 balls) and **3 wickets**; Little mode has 1 over;
+       - **you bat first, then bowl** to defend your score; some levels flip this round, so you chase a target instead.
+     - **🏏 Batting** (view from behind the batter):
+       - the bowler runs in and the ball bounces towards you;
+       - **tap at the right moment** to swing, and **swipe or drag** to aim left, straight or right;
+
+         | Timing | Result |
+         |---|---|
+         | Perfect | **4 (chauka)** along the ground, or **6 (chakka)** if you swipe up |
+         | Good | 1–2 runs |
+         | Late or early | A dot ball, or an edge that might be caught |
+         | Miss a straight ball | **Bowled!** |
+
+       - a little shadow and a ring on the pitch show where the ball will land, which helps younger players.
+     - **🎯 Bowling:**
+       - choose **fast, spin or slow**;
+       - tap the moving marker to set the **line and length**, aiming for the glowing "good length" zone;
+       - perfect balls can bowl the batter or find an edge to a fielder.
+     - **🧤 Catches:** when the ball goes up in the air, tap the fielder in time to catch it, for a quick "Howzat!" moment.
+     - **📈 10 levels on 4 grounds:**
+
+       | Levels | Ground | What's special |
+       |---|---|---|
+       | 1–3 | **Lane cricket** in the Walled City | Tape ball, a brick for wickets, and fun street rules: "hit the auntie's window = out!", and a six onto the roof is a lost ball |
+       | 4–6 | **Park cricket** at Iqbal Park, with the Minar behind | Kite strings overhead, picnic families cheering |
+       | 7–9 | **Club ground** | Proper kit and umpire; the bowlers use spin and swing |
+       | 10 | **🏟️ Stadium final** under floodlights | Big crowd, dhol, fireworks, and you lift the trophy |
+
+     - **How the levels get harder:** each level sets a goal, for example "score 12 off 6 balls", "defend 15", or "hit two sixes". The bowling gets faster, spins more and is less predictable. Each level earns **⭐ 1–3 stars**.
+     - **Teams:** made-up teams only, never real ones: the **Walled City Wonders** (your team), plus the **Mall Road Mangoes**, the **Anarkali Tigers** and the **Shalimar Stars**.
+     - **Commentary and sound:**
+       - a babble-voice commentator, plus Urdu cricket words: "Shabash!" (well done), "Chauka!" (four), "Chakka!" (six), "Out!" and "Howzat!";
+       - the crowd cheers louder for big hits, the dhol plays, and pigeons fly up when a six lands.
+     - **Rewards:**
+       - coins and stickers;
+       - cricket kit for your crew (helmet, pads, a bat with truck-art stickers);
+       - a **🏆 trophy** in your hotel room and later in your Lahore home;
+       - a Banana News headline: "LOCAL STAR WINS LAHORE CUP!"
+     - **Age modes:**
+       - **Little:** a big timing window, the aim is done for you, and you can't be out in the first 6 balls;
+       - **Explorer:** normal play;
+       - **Pro:** swing and spin, smaller timing windows, a field you set yourself, and a "review" button where the replay decides whether it's out.
+     - **Later on:**
+       - **2 players on one iPad** (Party Pack style): one bats and one bowls;
+       - L1.5's stadium visits and L2's "Celebrity Cricket for Charity" mission use the same game;
+       - online friends play it as a squad when that arrives (O1).
+     - **Code:**
+       - `js/games/lahore/Cricket.js` is pure logic: scoring, overs, wickets, the level table and timing → shot result;
+       - `js/games/lahore/CricketScene.js` draws it, using the `ArcadeHost`-style start, end and reward pattern;
+       - it opens from the lane kids, the park and the stadium door, and returns to the same spot (`Nav.returnTo`);
+       - level progress is saved in `Save.data.games.cricket`, which also appears in the 📱 Games app.
+     - **Tests:**
+       - a Node test checks timing → runs, wickets end the innings, a target chase wins or loses, and the level unlock order;
+       - a Playwright bot plays levels 1 and 10 to the end and returns to the city.
+     - **Extra time:** about 1–1.5 h on top of L1.
 7. **🗣️ Urdu phrasebook** (Phone ▸ Passport):
    - **The phrases:** about 15, including Assalam-o-Alaikum, Shukriya, Kya haal hai?, Jee, Chalo!, Bohat acha, Kitnay ka hai?, Mazaydar!, and Kiddan? (Punjabi).
    - **How each is shown:** Roman letters with Urdu script below.
