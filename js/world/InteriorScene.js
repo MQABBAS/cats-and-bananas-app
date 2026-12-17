@@ -19,6 +19,7 @@ import { Platform } from '../platform/Platform.js';
 import { gameById } from '../hub/GameRegistry.js';
 import { World as WorldApp } from '../hub/World.js';
 import { openPhone } from '../hub/Phone.js';
+import { dressed } from './Uniforms.js';
 import { Nav } from '../hub/nav.js';
 import { ROOMS as HOME_ROOMS } from './data/rooms.js';
 import { ROOMS_LHR } from './data/rooms-lahore.js';
@@ -391,7 +392,7 @@ export class InteriorScene extends Scene {
       drawPet(ctx, s.pets.active, px, floorY + 26, t, { facing: p.x >= px ? 1 : -1, scale: 0.8, anim: p.moving ? 'walk' : 'idle' });
       if (this.love > 0) heart(ctx, px + Math.sin(t * 5) * 6, floorY - 20 - (2 - this.love) * 30, 8, '#FF6B8B');
     }
-    drawCharacter(ctx, s.hero, { x: p.x, y: floorY + 30, scale: 1.05, t, anim: p.moving ? 'walk' : 'idle', facing: p.facing, cos: s.cosmetics.equipped });
+    const D = dressed(s.hero, s.cosmetics.equipped); drawCharacter(ctx, D.hero, { x: p.x, y: floorY + 30, scale: 1.05, t, anim: p.moving ? 'walk' : 'idle', facing: p.facing, cos: D.cos });
     ctx.restore();
   }
 }

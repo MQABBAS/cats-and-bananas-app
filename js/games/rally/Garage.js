@@ -71,6 +71,9 @@ export function openGarage({ onDrive, onExit, onDoodle }) {
     const dc = dailyChallenge();
     node.querySelector('.g-daily').innerHTML = `📅 <b>Today:</b> ${dc.done ? '✅ Done! Come back tomorrow' : `drive ${dc.m} m in ${RALLY.worlds.find(w => w.id === dc.world).icon} with the ${vehicleDef(dc.vehicle).icon} for 🪙 ${dc.coins}`}`;
     node.querySelector('.g-go').disabled = !owns(S.vehicle) || !worldOpen(S.world);
+    // the big button always says which car you will really drive (no surprises)
+    const cur = vehicleDef(S.vehicle);
+    node.querySelector('.g-go').innerHTML = `🏁 DRIVE the ${cur.icon} ${esc(cur.name)}!` + (def.id !== S.vehicle ? `<small style="display:block;font-size:12px">${own ? 'Tap “Drive this car” to switch' : `The ${esc(def.name)} isn’t yours yet`}</small>` : '');
   };
 
   node.addEventListener('click', e => {

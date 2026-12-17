@@ -9,6 +9,7 @@ import { UI, el, esc } from '../ui/UIManager.js';
 import { Economy } from '../systems/EconomySystem.js';
 import { Platform } from '../platform/Platform.js';
 import { OUTLINE as OUT, ell, rr } from '../core/Renderer.js';
+import { UNIFORMS, setUniform } from './Uniforms.js';
 import { CAREERS, MISSIONS, FAME_STAR, LOVE_MAYOR, careerState, isOpen, canStart, activeMission, start, quit, onEvent, missionsFor, addFame, addLove } from './Careers.js';
 
 const listeners = new Set();
@@ -156,6 +157,7 @@ export function openCareers({ hq = null, onStart, onClose } = {}) {
       <h2>${focus ? HQ_NAME[focus] : '💼 Careers in Lahore'}</h2>
       <p class="cr-stats">⭐ Fame ${s.fame} · 💛 Lahore love ${s.love.lahore || 0}${s.starStyle ? ` · star style: ${{ kind: '💛 kind', funny: '😂 funny', mysterious: '🕶️ mysterious' }[s.starStyle]}` : ''}</p>
       ${a ? `<div class="cr-active"><b>${a.m.icon} ${esc(a.m.title)}</b><small>Step ${a.n + 1} of ${a.m.steps.length}: ${esc(a.step.text)}</small><button class="btn small ghost" data-quit>✖ Stop</button></div>` : ''}
+      <div class="cr-uniform"><b>👔 Uniform</b>${[['auto', '✨ Auto (your job)'], ...Object.entries(UNIFORMS).filter(([k]) => CAREERS[k]).map(([k, U]) => [k, `${U.icon} ${U.name}`]), ['none', '👕 My own clothes']].map(([k, t]) => `<button class="btn small ${((s.uniform || 'auto') === k) ? 'green' : 'ghost'}" data-uni="${k}">${esc(t)}</button>`).join('')}</div>
       ${order.map(card).join('')}
       <p class="ph-note">No weapons, ever: officers use a whistle, a net and bubble-cuffs. The Velvet Paw Gang are silly, and always say sorry.</p></div>`;
   };
@@ -166,12 +168,13 @@ export function openCareers({ hq = null, onStart, onClose } = {}) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.start) {
       if (!start(s, b.dataset.start)) return;
-      const m = MISSIONS[b.dataset.start]; Save.write(); Audio.sfx('chime'); Platform.haptic('medium');
+      const m = MISSIONS[b.dataset.start]; s.role = m.career; Save.write(); Audio.sfx('chime'); Platform.haptic('medium');
       toast(`${m.icon} Mission: ${m.title}`, 'gold');
       UI.close(node); for (const fn of listeners) fn({ started: b.dataset.start });
       onStart?.(b.dataset.start);
       return;
     }
+    if (b.dataset.uni) { setUniform(b.dataset.uni); Audio.sfx('pop'); toast(b.dataset.uni === 'none' ? '👕 Your own clothes on!' : b.dataset.uni === 'auto' ? '✨ You will wear the uniform of the job you are doing.' : `${UNIFORMS[b.dataset.uni].icon} ${UNIFORMS[b.dataset.uni].name} on!`, 'good'); for (const fn of listeners) fn({ uniform: true }); refresh(); return; }
     if (b.dataset.quit != null) { quit(s); Save.write(); Audio.sfx('boop'); for (const fn of listeners) fn({ quit: true }); refresh(); }
   });
   UI.overlay(node);
