@@ -45,7 +45,7 @@ export const HOME = {
 <p><strong>Cats and Bananas</strong> is a gentle, colourful game made for everyone from little ones to grown-ups. It started as a story about a cat who wakes up in a glowing green capsule in a silly scientist's lab, and it has grown into a whole little world called <strong>Banana World</strong>. Today it holds a three-chapter story adventure and fifteen more games, from relaxed puzzles to a racing game, all reached from a sunny island map.</p>
 <p>You begin by making your hero. Choose a cat, a Chicken Banana, a dog, a bunny, a panda, a fox, a parrot or a person, then pick colours, a pattern and even a voice. Your hero then appears in every game: driving the rally buggy, running in Banana Dash, flying planes from Sky Port and watering plants in the garden.</p>
 <p>From <strong>Banana Island</strong> you can walk into any building to play its game, cross the bridge to <strong>Sunny Isle</strong> for the garden and drawing games, or fly on to <strong>Sky Port</strong>, an island with a full airport. Tap <em>Walk around town</em> to stroll through a living town with neighbours, a café, a pet den and your own home, and take a trip to the city of <strong>Lahore</strong> for rickshaw rides, chai, kites and cricket.</p>
-<p>Nothing is locked away. Every game, level and world is open from the start, and everything is free to play in your browser. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
+<p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
     ['🎮', '17 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
@@ -66,14 +66,14 @@ export const HOME = {
 </ol>
 <p><strong>Controls:</strong> on a touch screen, use the big buttons in the corners. On a computer, use the arrow keys or WASD to move and Space to jump; each game shows its own keys. Press Esc to pause.</p>`,
   faq: [
-    ['Is Cats and Bananas free?', 'Yes. The web version is completely free, with every game and level open from the start. There are no ads and nothing to buy on the website. The coins you collect are pretend coins that you earn by playing.'],
+    ['Is Cats and Bananas free?', 'Yes. The web version is completely free, with every game and level open from the start. Extras such as rally cars and new worlds unlock with coins earned in play. There are no ads and nothing to buy on the website. The coins you collect are pretend coins that you earn by playing.'],
     ['Do I need to download anything?', 'No. Press Play and it runs in your web browser on a phone, tablet, Chromebook or computer. On a phone or tablet, turn the screen sideways.'],
     ['Is it suitable for young children?', 'It was made for families. There is no chat, no accounts and no way to meet strangers. The 🐣 Little age mode has big buttons, a gentle pace and no game over. Party games are played together on one device. In ⚙️ Settings you can turn on Calm mode, Read words aloud and Less flashing and shaking, and switch off the surprise alien visits.'],
     ['Where is my progress saved?', 'On your own device, in your browser. Nothing is sent to us. In ⚙️ Settings, 💾 Backup code gives you a code you can keep safe and paste into 📥 Restore, on the same device or another one. Clearing your browser data removes the save, so make a backup first.'],
     ['Can brothers and sisters share one device?', 'Yes. Up to 4 players can share one device, each with their own hero and progress. Tap your name at the top of Banana Island to switch.'],
     ['Is there a time limit for children?', 'Grown-ups can open 👪 Parents on the in-game 📱 Phone (behind a grown-up question) to see today\'s play time and set a gentle break reminder after 30, 45 or 60 minutes.'],
     ['Can I play with a keyboard?', 'Yes. Arrow keys or WASD move, Space jumps and Esc pauses. Each game shows its keys, and everything also works with a mouse or a touch screen.'],
-    ['Is there an iPhone or iPad app?', 'An app for iPhone and iPad is coming soon. Like the website, it will be free. To keep it free, the app will show some non-personalised, family-rated adverts at calm moments, never during play and never on 🐣 Little profiles. The web version has no ads.'],
+    ['Is there an iPhone or iPad app?', 'The free iPhone and iPad app has been sent to the App Store and is waiting for review. To keep it free, the app will show some non-personalised, family-rated adverts at calm moments, never during play and never on 🐣 Little profiles. The web version has no ads.'],
   ],
 };
 
@@ -1084,7 +1084,7 @@ export const PAGES = [
       { h: 'Backups and sharing a device', html: `
 <p>Up to four players can share one device, each with their own progress. In ⚙️ Settings, 💾 <strong>Backup code</strong> creates a code that holds every player's progress; keep it somewhere safe and use 📥 <strong>Restore</strong> to bring it back, even on another device. Clearing the browser's data removes the save, so make a backup first.</p>` },
       { h: 'The iPhone and iPad app', html: `
-<p>An app for iPhone and iPad is coming soon. It will be free too, and to keep it free it will show some non-personalised, family-rated adverts at calm moments, never during play and never on 🐣 Little profiles. The web version stays ad-free. If you have a question, see our <a href="../support.html">support page</a>.</p>` },
+<p>The free iPhone and iPad app has been sent to the App Store and is waiting for review. To keep it free, it will show some non-personalised, family-rated adverts at calm moments, never during play and never on 🐣 Little profiles. The web version stays ad-free. If you have a question, see our <a href="../support.html">support page</a>.</p>` },
     ],
     list: [],
     related: ['kids-games-online-free', 'family-party-games', 'relaxing-games-online', 'banana-island'],
