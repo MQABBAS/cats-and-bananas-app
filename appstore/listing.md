@@ -46,7 +46,9 @@ Made for everyone:
 • Your progress stays on your device, with a backup code if you want one
 • Big buttons, read-aloud and calm options in Settings
 
-The game is free. It shows short, family-rated, non-personalised ads at calm moments (never during play, and never on Little profiles). You can also choose to watch a video for bonus coins.
+The game is free. Earn coins in every game to unlock cars, characters, plane parts and your 🎫 ticket to Lahore. It shows short, family-rated, non-personalised ads at calm moments, like when a game ends (never during play, and never on Little profiles). You can also choose to watch a video for bonus coins, to keep going after a game over, or to fill the Ticket Jar.
+
+Grown-ups can turn on gentle play reminders in the parents' corner (off unless you switch them on).
 
 ## Keywords (100 max, comma separated, no spaces after commas)
 cat,banana,island,kids,family,pets,garden,puzzle,racing,party,minigames,drawing,adventure,cute,casual
@@ -61,7 +63,7 @@ Answer "Yes, we collect data" ONLY because of Google AdMob ads:
 (Check Google's current guidance at developers.google.com/admob/ios/privacy/data-disclosure before submitting.)
 
 ## Notes for the App Review team
-Cats and Bananas is a collection of original games on one island. No login is needed. Everything is unlocked. Ads are non-personalised, family-rated (max content rating G) and never shown on Little (age 4–6) profiles; the app does not use App Tracking Transparency because it does not track. To see an optional rewarded ad: Shop (🛒) → "Free coins".
+Cats and Bananas is a collection of original games on one island. No login is needed. All games are open; coins earned in play unlock extra cars, characters and city tickets. Ads are non-personalised, family-rated (max content rating G) and never shown on Little (age 4–6) profiles; the app does not use App Tracking Transparency because it does not track. Optional rewarded ads: tap "📺 +200" next to the coin counter, or the offers on a game's results card. Notifications are local only (no push), off by default and turned on by a parent in 📱 Phone › 👪 Parents behind a maths question. The AdMob account may still be awaiting approval, so a video may not be available during review.
 
 ## Screenshots (in appstore/screenshots/)
 - iPhone 6.9" (2868×1320): iphone69-*.png, upload in order 1–6
