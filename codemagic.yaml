@@ -1,0 +1,38 @@
+# 🍌 Codemagic: build the iOS app and send it to TestFlight (a backup to the GitHub workflow).
+# One-time setup in Codemagic (codemagic.io):
+#  1. Add application → GitHub → MQABBAS/cats-and-bananas-app → "codemagic.yaml" workflow.
+#  2. Team settings › Integrations › Developer Portal › Manage keys → add the App Store Connect
+#     API key (name it exactly: ASC), with its Issuer ID, Key ID and the .p8 file.
+#  3. Start a build of "iOS → TestFlight".
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ASC
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: uk.co.sqwebsites.catsandbananas
+    scripts:
+      - name: Install and copy the game into the app
+        script: |
+          npm ci
+          npm run build:web
+          npx cap sync ios
+      - name: Use the App Store signing files
+        script: xcode-project use-profiles --project ios/App/App.xcodeproj
+      - name: Build the app
+        script: |
+          agvtool_dir=ios/App
+          (cd $agvtool_dir && agvtool new-version -all $((BUILD_NUMBER + 100)))
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
