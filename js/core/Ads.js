@@ -25,6 +25,8 @@ async function loadInter() { try { await ad().prepareInterstitial(opts(ADS.inter
 async function loadReward() { try { await ad().prepareRewardVideoAd(opts(ADS.rewarded)); rewardReady = true; } catch { rewardReady = false; } }
 
 export const Ads = {
+  // the iOS app may show ads; the web version never does
+  get inApp() { return !!ad(); },
   get available() { return !!ad() && ready; },
   get canReward() { return this.available && !little() && rewardReady && state().n < ADS.rewardPerDay; },
   get rewardsLeft() { return Math.max(0, ADS.rewardPerDay - state().n); },

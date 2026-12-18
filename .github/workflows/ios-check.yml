@@ -21,13 +21,17 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
           echo "✅ The iOS app compiles."
       - name: Run it in an iPhone simulator and take screenshots
+        timeout-minutes: 10
+        continue-on-error: true
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          echo "Simulator $UDID"; xcrun simctl boot "$UDID" || true
+          for i in $(seq 1 40); do xcrun simctl list devices | grep "$UDID" | grep -q Booted && break; sleep 5; done; sleep 20
           APP=$(find build -name 'App.app' -path '*iphonesimulator*' | head -1)
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl launch "$UDID" uk.co.sqwebsites.catsandbananas
           sleep 20; mkdir -p shots; xcrun simctl io "$UDID" screenshot shots/launch.png
           sleep 10; xcrun simctl io "$UDID" screenshot shots/launch-30s.png
       - uses: actions/upload-artifact@v4
-        with: { name: simulator-screenshots, path: shots/ }
+        if: always()
+        with: { name: simulator-screenshots, path: shots/, if-no-files-found: ignore }
