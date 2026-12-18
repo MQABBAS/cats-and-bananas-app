@@ -1,0 +1,24 @@
+{
+  "name": "cats-and-bananas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cats and Bananas: Banana World. The web game plus its iOS app shell (Capacitor).",
+  "scripts": {
+    "build:web": "bash scripts/build-web.sh",
+    "sync": "npm run build:web && npx cap sync ios",
+    "serve": "python3 -m http.server 8765"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

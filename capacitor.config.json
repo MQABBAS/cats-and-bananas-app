@@ -1,0 +1,16 @@
+{
+  "appId": "uk.co.sqwebsites.catsandbananas",
+  "appName": "Cats and Bananas",
+  "webDir": "www",
+  "backgroundColor": "#FFE3B8",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 800, "backgroundColor": "#FFE3B8", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true }
+  }
+}
