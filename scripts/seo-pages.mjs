@@ -348,7 +348,7 @@ export const PAGES = [
   {
     slug: 'squishy-studio', kind: 'game', name: 'Squishy Studio', icon: '🧸', play: 'squishy',
     title: 'Squishy Studio: free squishy toy game online',
-    description: 'Design your own squishy, then press, poke and stretch it. Slow-rise, jelly and mega mush squishies, a shelf to save them and a free mystery bag every day.',
+    description: 'Design or draw your own squishy, dress it up, then press, poke and stretch it. Play dates, a photo booth, daily quests and a free mystery bag every day.',
     h1: 'Squishy Studio',
     lead: 'Make your own squishy toy and squeeze it as much as you like. Press it flat and watch a slow-rise squishy rise back up, poke a dent in the side, stretch a bunny ear or wobble a jelly cat. Save your favourites to your shelf and open a free mystery bag every day.',
     hero: { img: 'squishy', alt: 'A pink squishy cat with a gold crown and hearts being squashed flat on a craft table, with its eyes squeezed shut' },
@@ -368,6 +368,15 @@ export const PAGES = [
       { h: 'Design your own squishy', html: `
 <p>Pick from 14 shapes (bun, mochi, kitty, heart, bear, bunny, star, cloud, banana, toast, donut, peach, froggy and cake), 16 colours, 11 patterns including sprinkles, galaxy and glitter, 10 faces, 10 toppings such as a bow, a cherry or a crown, 8 scents and 3 sizes. Give it a name, or tap 🎲 for a random one.</p>
 <p>You can try any part on for free. Coins are only spent when you save a squishy that uses a new part, and then that part is yours to use again.</p>` },
+      { h: 'Draw it, paint it, dress it up', html: `
+<ul>
+<li><strong>✏️ Draw your own:</strong> draw one big loop with your finger or mouse and it turns into a squishy that squashes and wobbles like all the others.</li>
+<li><strong>🖍️ Paint on it:</strong> freckles, stripes or a face of your own, in 8 colours and 3 brush sizes. The paint squishes with it.</li>
+<li><strong>🕶️ Accessories:</strong> 14 to wear, from glasses and a bow tie to headphones, a flower crown and a little backpack. Wear up to 3 and drag them into place.</li>
+<li><strong>🌈 Two-tone colours</strong> (half & half, top & bottom, ombré, swirl or big dots), <strong>✨ effects</strong> such as a glow, bubbles, a sparkle trail or a rainbow shine, and <strong>🎵 6 squish sounds</strong>, from a squeaky toy to slime and boing.</li>
+</ul>` },
+      { h: 'Play date, photo booth, quests and share codes', html: `
+<p>In a 🐾 <strong>play date</strong> your squishy and two friends from your shelf bounce about together: grab one and throw it. The 📸 <strong>photo booth</strong> has 6 backdrops and 12 stickers; save the picture to your device or keep it in the album. Three 🏆 <strong>quests</strong> each day pay a few coins, and a 🔁 <strong>share code</strong> lets a friend type in your squishy and try it on. Share codes work offline and nothing is sent anywhere.</p>` },
       { h: 'Your shelf, mystery bags and Squish Rush', html: `
 <p>Saved squishies go on your shelf, which holds up to 30. Rename them, mark favourites with a star, or give them away to make room. Your favourites sit on the wall shelves in the studio; tap one to play with it. Everything is saved on your device.</p>
 <p>A free 🎁 mystery bag opens every day with a common, rare or super rare squishy, and any new parts inside it are unlocked for your own designs. In ⏱️ <strong>Squish Rush</strong> you squeeze as many times as you can in 15 seconds to beat your best score.</p>` },
