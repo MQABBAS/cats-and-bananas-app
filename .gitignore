@@ -7,3 +7,5 @@ ios/DerivedData/
 *.cer
 .env
 .DS_Store
+research_notes/
+reports/
