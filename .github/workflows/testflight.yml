@@ -8,11 +8,17 @@
 name: iOS → TestFlight
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: 'Which GitHub Mac (pick another if one is busy)'
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15, macos-15-intel]
   push:
     tags: ['v*']
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac || 'macos-26' }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +27,8 @@ jobs:
       - name: Use the newest Xcode
         run: |
           X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$X" ] && sudo xcode-select -s "$X"
+          [ -n "$X" ] || { echo "::error::This Mac has no Xcode 26 (Apple needs it). Run again and pick macos-26."; exit 1; }
+          sudo xcode-select -s "$X"
           xcodebuild -version
       - name: Check the secrets are set
         env: { T: '${{ secrets.APPLE_TEAM_ID }}', K: '${{ secrets.ASC_KEY_ID }}', I: '${{ secrets.ASC_ISSUER_ID }}', P: '${{ secrets.ASC_KEY_P8 }}' }
