@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 18 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 19 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '18 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '19 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -426,6 +426,39 @@ export const PAGES = [
     related: ['squishy-studio', 'banana-garden', 'relaxing-games-online', 'kids-games-online-free'],
   },
 
+  // ─────────────────────────────── Pet Vet
+  {
+    slug: 'pet-vet', kind: 'game', name: 'Pet Vet', icon: '🐾', play: 'vet',
+    title: 'Pet Vet & Grooming: free animal doctor game online',
+    description: 'Be the vet! Pull out thorns, cure the sniffles, bath muddy puppies and catch fleas, then groom pets with bows and hats. A free, kind game for all ages.',
+    h1: 'Pet Vet & Grooming',
+    lead: 'Kittens, puppies, bunnies and more are waiting at the Banana Pet Clinic. Choose the right tool for each step, make every pet feel better, then dress them up and send them home happy.',
+    hero: { img: 'vet', alt: 'A cat on the exam table of a mint-green pet clinic, with a checklist of tools and a row of tool buttons' },
+    facts: [['Players', '1'], ['Where', '🐴 Pony Meadows (island 4)'], ['Problems', '10 to fix'], ['Patients', '7 kinds of animal']],
+    genre: ['Simulation', 'Casual'], players: [1, 1],
+    sections: [
+      { h: 'How a visit works', html: `
+<p>Three pets wait on the bench with their owners. Each one has a speech bubble showing what is wrong. Tap a pet to bring it to the exam table. A checklist shows each step: pick the right tool from the tray, then tap, rub, hold or pull on the glowing spot. Every visit ends with a 🍪 treat.</p>` },
+      { h: 'Ten problems to fix', html: `
+<ul>
+<li>🌵 <strong>A thorn in a paw:</strong> look, pull it out with the tweezers, add cream and a plaster.</li>
+<li>🤧 <strong>The sniffles:</strong> take a temperature, listen with the stethoscope, wipe the nose and give medicine.</li>
+<li>🟤 <strong>Very muddy:</strong> bubbles, a shower, the hair dryer and a brush.</li>
+<li>🐜 <strong>Itchy fleas:</strong> tap the hopping fleas, then wash and rinse.</li>
+<li>🦷 a sore tooth, 🤢 a tummy ache, 💅 long claws, a little scratch, 🌀 tangled fur and 🌧️ a pet that is feeling sad and needs cuddles.</li>
+</ul>` },
+      { h: 'Kind for every age', html: `
+<p>Nobody fails: picking the wrong tool only costs a star. On 🐣 Little mode the right tool glows straight away, on Explorer it glows after a few seconds, and on Pro the later steps stay hidden until you get there.</p>` },
+      { h: 'Grooming, coins and the patient book', html: `
+<p>When a pet is better, add a bow tie, a heart necklace, a flower crown, a party hat, a top hat, a woolly hat or a crown. The owner pays you in coins. Fox cubs and chicks arrive after 4 patients, panda cubs and parrots after 9, and the 📒 patient book keeps a tick for every animal and problem you have helped.</p>` },
+    ],
+    gallery: [
+      { img: 'vet-wait', alt: 'The waiting room with a bunny, a puppy and a kitten on a bench beside their owners, each with a speech bubble', cap: 'The waiting room' },
+      { img: 'vet-groom', alt: 'A happy cat on the exam table wearing a flower crown and a bow tie, with a plaster on its paw', cap: 'All better and groomed' },
+    ],
+    related: ['horse-stables', 'squishy-studio', 'banana-garden', 'kids-games-online-free'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -773,12 +806,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '4'], ['Games', '18'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '4'], ['Games', '19'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Four islands, eighteen games', html: `
+      { h: 'Four islands, nineteen games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables and the Pet Vet clinic. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
