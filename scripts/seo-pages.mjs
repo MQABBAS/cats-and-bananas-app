@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 20 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 21 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '20 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '21 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -489,6 +489,37 @@ export const PAGES = [
     related: ['pet-vet', 'horse-stables', 'banana-garden', 'kids-games-online-free'],
   },
 
+  // ─────────────────────────────── Salon
+  {
+    slug: 'salon-dress-up', kind: 'game', name: 'Salon & Dress-up', icon: '💇', play: 'salon',
+    title: 'Salon & Dress-up: free hair salon game online for kids',
+    description: 'Run the Banana Salon! Shampoo, style and colour hair, choose outfits, crowns and face paint, and reveal each look in the mirror. Free, kind and for all ages.',
+    h1: 'Salon & Dress-up',
+    lead: 'Clients bring a wish card to the Banana Salon. Wash and rinse their hair, choose the style and colour, pick their top and something extra, then reveal the new look in the mirror.',
+    hero: { img: 'salon', alt: 'A happy client in a yellow top and a flower crown in a lilac salon chair, with the look reflected in a big gold mirror' },
+    facts: [['Players', '1'], ['Where', '🐴 Pony Meadows (island 4)'], ['Hairstyles', '6'], ['Extras', '10']],
+    genre: ['Simulation', 'Dress-up'], players: [1, 1],
+    sections: [
+      { h: 'Read the wish card', html: `
+<p>Each client shows a card with pictures: the hairstyle, a coloured circle for the hair, a T-shirt for the top colour and one extra. Ticks appear as each part matches, so no reading is needed.</p>` },
+      { h: 'Wash, style and dress', html: `
+<ul>
+<li>🧴 <strong>Shampoo and rinse:</strong> rub to make bubbles, then rub again to wash them away.</li>
+<li>💇 <strong>Style:</strong> short, long, curly, a bun, puffs or a buzz cut.</li>
+<li>🎨 <strong>Colour:</strong> black, brown, blonde and ginger, then fun pink, blue, purple and silver.</li>
+<li>✨ <strong>Extras:</strong> flower crowns, bow ties, glasses, necklaces, face paint, star stickers, a party hat and a crown.</li>
+</ul>
+<p>Clients who wear a hijab choose a new scarf colour instead of a new hairstyle.</p>` },
+      { h: 'Free Style and the photo wall', html: `
+<p>Switch to 🎨 Free Style to make any look you like with no wish card, then hang its photo on the salon wall. Nothing fails in the salon: a look that is different from the card still earns a star, and 🐣 Little mode makes the right buttons glow.</p>` },
+    ],
+    gallery: [
+      { img: 'salon-wash', alt: 'Rubbing shampoo bubbles into a client\'s hair in front of the salon mirror', cap: 'Shampoo time' },
+      { img: 'salon-scarf', alt: 'A client in a new scarf colour, an orange top, glasses and a bow tie, with three stars', cap: 'A new scarf colour' },
+    ],
+    related: ['bakery-cafe', 'pet-vet', 'horse-stables', 'kids-games-online-free'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -836,12 +867,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '4'], ['Games', '20'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '4'], ['Games', '21'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Four islands, twenty games', html: `
+      { h: 'Four islands, twenty-one games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic and the Banana Bakery. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery and the Banana Salon. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
