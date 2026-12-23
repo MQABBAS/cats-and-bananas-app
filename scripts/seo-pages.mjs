@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 24 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 25 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '24 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '25 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -610,6 +610,36 @@ export const PAGES = [
     related: ['rescue-heroes', 'hill-rally', 'banana-dash', 'kids-games-online-free'],
   },
 
+  // ─────────────────────────────── Fishing & Aquarium
+  {
+    slug: 'fishing-aquarium', kind: 'game', name: 'Fishing & Aquarium', icon: '🎣', play: 'fishing',
+    title: 'Fishing & Aquarium: free fishing game online for kids',
+    description: 'Cast your line at a pond, a river and the sea, reel in 15 kinds of fish and keep them in your own aquarium, or let them swim free. Free, for all ages.',
+    h1: 'Fishing & Aquarium',
+    lead: 'Sit at the end of the dock, cast your line and wait for the big dip. Reel gently so the line never snaps, then keep your fish in your own aquarium or let it swim free.',
+    hero: { img: 'fishing', alt: 'A cat sitting on a wooden dock with a fishing rod, a reel meter above the pond and a fish shadow on the line' },
+    facts: [['Players', '1'], ['Where', '🎢 Fun Park (island 5)'], ['Fish', '15 kinds'], ['Spots', 'Pond, river and sea']],
+    genre: ['Simulation', 'Casual'], players: [1, 1],
+    sections: [
+      { h: 'Cast, wait, tap, reel', html: `
+<p>Tap the water to cast. The float wobbles when a fish nibbles, so wait for the big dip and the ❗, then tap. Now hold to reel the fish towards your bucket, but watch the line: when it turns red, let go for a moment, or it will snap!</p>` },
+      { h: 'Your own aquarium', html: `
+<p>Every fish you catch can go into your aquarium (up to 12), or you can let it swim free. In the tank, tap the water to sprinkle food and watch your fish race for it, tap a fish to meet it, and buy decorations: swaying weed, pink coral, a bubble chest, a little castle, a treasure chest and a tiny shipwreck.</p>` },
+      { h: 'Fill the fish book', html: `
+<ul>
+<li>🌿 <strong>Lily Pond:</strong> Banana Guppy, Mud Minnow, Lily Perch, Bubble Puff and the legendary Golden Koi</li>
+<li>🏞️ <strong>Rushy River</strong> (find 4 kinds): Speckled Trout, Pebble Carp, Stripy Sunfish, Mossy Whiskers and the Rainbow Darter</li>
+<li>🌊 <strong>Sparkle Sea</strong> (find 8 kinds): Coral Snapper, Ocean Blue, Sunset Stripe, Moon Ray and the glowing Star Lantern</li>
+</ul>
+<p>On 🐣 Little mode the line never snaps and bites come quickly. On 🚀 Pro, tapping too soon scares the fish, and rare fish pull hard.</p>` },
+    ],
+    gallery: [
+      { img: 'fishing-tank', alt: 'An aquarium with colourful cartoon fish, a little castle and swaying weed', cap: 'Your aquarium' },
+      { img: 'fishing-book', alt: 'The fish book with caught fish in colour and missing ones as dark shapes', cap: 'The fish book' },
+    ],
+    related: ['go-karts', 'rescue-heroes', 'pet-vet', 'banana-garden'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -957,12 +987,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '5'], ['Games', '24'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '5'], ['Games', '25'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Five islands, twenty-four games', html: `
+      { h: 'Five islands, twenty-five games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station and the 🏎️ kart track, with fishing, a theme park and sports on the way. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station and the 🏎️ kart track and the 🎣 fishing dock, with a theme park and sports on the way. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
