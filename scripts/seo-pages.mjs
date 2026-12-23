@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 19 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 20 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '19 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '20 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -459,6 +459,36 @@ export const PAGES = [
     related: ['horse-stables', 'squishy-studio', 'banana-garden', 'kids-games-online-free'],
   },
 
+  // ─────────────────────────────── Bakery
+  {
+    slug: 'bakery-cafe', kind: 'game', name: 'Bakery & Café', icon: '🧁', play: 'bakery',
+    title: 'Bakery & Café: free baking game online for kids',
+    description: 'Run your own bakery! Bake cupcakes, cookies, doughnuts, cake and pancakes until golden, add icing and sprinkles, pour drinks and serve happy customers.',
+    h1: 'Bakery & Café',
+    lead: 'Customers come to the counter with an order card. Bake their treat until it is golden, spread the icing, add the toppings, pour a drink to the line and ring the bell to serve.',
+    hero: { img: 'bakery', alt: 'A mint-iced cupcake with cherries and sprinkles on a plate, next to a cup of hot chocolate, with a happy customer and three stars' },
+    facts: [['Players', '1'], ['Where', '🐴 Pony Meadows (island 4)'], ['Treats', '5 to bake'], ['Day', '6 customers']],
+    genre: ['Simulation', 'Casual'], players: [1, 1],
+    sections: [
+      { h: 'Read the order card', html: `
+<p>Every customer shows a card with pictures: the treat, a coloured circle for the icing, the toppings, and sometimes a drink. No reading needed, so even the youngest bakers can play.</p>` },
+      { h: 'Bake, ice, top and pour', html: `
+<ul>
+<li>🔥 <strong>Bake:</strong> take the treat out when the needle is in the golden zone.</li>
+<li>🖐️ <strong>Ice:</strong> pick strawberry, vanilla, chocolate, lemon, blueberry or mint, and rub to spread it.</li>
+<li>🍒 <strong>Top:</strong> sprinkles, cherries, choc chips, strawberries, banana slices and birthday candles.</li>
+<li>🫗 <strong>Pour:</strong> hot chocolate, lemonade or a milkshake. Let go at the line!</li>
+</ul>` },
+      { h: 'Kind for every age', html: `
+<p>Nothing fails: a mistake only costs a star. On 🐣 Little mode the right buttons glow and the golden zone is wide; on 🚀 Pro it is narrow and orders have more toppings. Six customers make a bakery day, and doughnuts, cake, pancakes, new toppings and drinks unlock as you go.</p>` },
+    ],
+    gallery: [
+      { img: 'bakery-oven', alt: 'The oven with a cookie baking inside and a needle moving towards the golden zone', cap: 'Watch the golden zone' },
+      { img: 'bakery-drink', alt: 'Pouring hot chocolate to the line next to an iced cupcake', cap: 'Pour to the line' },
+    ],
+    related: ['pet-vet', 'horse-stables', 'banana-garden', 'kids-games-online-free'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -806,12 +836,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '4'], ['Games', '19'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '4'], ['Games', '20'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Four islands, nineteen games', html: `
+      { h: 'Four islands, twenty games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables and the Pet Vet clinic. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic and the Banana Bakery. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
