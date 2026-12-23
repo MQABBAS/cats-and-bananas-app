@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 21 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 22 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '21 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '22 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -520,6 +520,35 @@ export const PAGES = [
     related: ['bakery-cafe', 'pet-vet', 'horse-stables', 'kids-games-online-free'],
   },
 
+  // ─────────────────────────────── Dinosaur Dig
+  {
+    slug: 'dinosaur-dig', kind: 'game', name: 'Dinosaur Dig', icon: '🦕', play: 'dino',
+    title: 'Dinosaur Dig: free fossil game online for kids',
+    description: 'Dig up dinosaur fossils with a pick and a brush, then build six skeletons in the Dino Museum and watch them come to life. Free, for all ages.',
+    h1: 'Dinosaur Dig',
+    lead: 'Six empty stands wait in the Dino Museum. Dig up every fossil bone without cracking it, build the skeleton on its stand, and watch the dinosaur come to life.',
+    hero: { img: 'dino', alt: 'A Tyrannosaurus skeleton on a museum stand with a green cartoon body appearing around it, saying ROAR' },
+    facts: [['Players', '1'], ['Where', '🐴 Pony Meadows (island 4)'], ['Dinosaurs', '6'], ['Tools', '⛏️ pick, 🖌️ brush']],
+    genre: ['Puzzle', 'Educational'], players: [1, 1],
+    sections: [
+      { h: 'Pick or brush?', html: `
+<p>Each dig site is a grid of dirt and rocks. The ⛏️ pick clears a whole layer with one tap and smashes rocks, but it cracks a bone if it hits one. The 🖌️ brush is slow and always safe. When a bone starts to peek through the dirt, switch to the brush!</p>` },
+      { h: 'Build the skeleton', html: `
+<p>Drag every bone onto its faint outline on the stand: skulls, backbones, tails, ribs, legs, back plates, wings and armour. When the last one clicks in, the dinosaur comes to life with a roar and you learn a fun fact.</p>` },
+      { h: 'Six dinosaurs to discover', html: `
+<ul>
+<li>🦖 <strong>Tyrannosaurus</strong>, 🦕 <strong>Triceratops</strong> and <strong>Stegosaurus</strong></li>
+<li><strong>Brachiosaurus</strong>, the flying <strong>Pteranodon</strong> and the club-tailed <strong>Ankylosaurus</strong></li>
+</ul>
+<p>Finish one to open the next dig. On 🐣 Little mode the pick never cracks a bone, and on 🚀 Pro the dirt is one layer deeper.</p>` },
+    ],
+    gallery: [
+      { img: 'dino-dig', alt: 'A dig site grid of dirt with a T. rex skull and backbone peeking through', cap: 'Bones peeking through' },
+      { img: 'dino-museum', alt: 'The Dino Museum with a Tyrannosaurus and a Triceratops on their stands and more to dig', cap: 'Fill the museum' },
+    ],
+    related: ['salon-dress-up', 'bakery-cafe', 'pet-vet', 'horse-stables'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -867,12 +896,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '4'], ['Games', '21'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '4'], ['Games', '22'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Four islands, twenty-one games', html: `
+      { h: 'Four islands, twenty-two games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery and the Banana Salon. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `

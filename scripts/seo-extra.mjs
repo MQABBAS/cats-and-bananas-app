@@ -207,7 +207,7 @@ add({
   hero: { img: 'app-ipad-1-hub', alt: 'Cats and Bananas on iPad' },
   sections: [
     { h: 'Fact sheet', html: ul(['<strong>Name:</strong> Cats and Bananas (Banana World). App Store name: Cats and Bananas: Banana World.', '<strong>Developer:</strong> SQ Websites, United Kingdom.', '<strong>Platforms:</strong> web browsers (phone, tablet, computer); iPhone and iPad.', '<strong>Price:</strong> free.', '<strong>Ages:</strong> all ages, with modes for 4–6, 7–11 and 12+.', '<strong>Players:</strong> 1 to 4 per device (Draw &amp; Guess: 2 to 8).']) },
-    { h: 'Short description', html: '<p>A cosy, colourful world of 21 games: a story adventure, hill racing, building, gardening, a whole airport, party games and a walkable town, plus a trip to Lahore with Urdu phrases, food and cricket. No chat, no accounts.</p>' },
+    { h: 'Short description', html: '<p>A cosy, colourful world of 22 games: a story adventure, hill racing, building, gardening, a whole airport, party games and a walkable town, plus a trip to Lahore with Urdu phrases, food and cricket. No chat, no accounts.</p>' },
     { h: 'Logo and screenshots', html: '<p>The app icon: <a href="../icons/icon-512.png">512 × 512 PNG</a>. Screenshots are on the <a href="cats-and-bananas-app.html">app page</a> and every game page. You are welcome to use them when writing about the game.</p>' },
   ],
   related: ['about', 'cats-and-bananas-app', 'parents-guide', 'banana-island'],
