@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 23 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 24 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '23 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '24 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -576,7 +576,38 @@ export const PAGES = [
       { img: 'rescue-tree', alt: 'A ladder truck with its ladder raised to a kitten up a big green tree', cap: 'Kitten up a tree' },
       { img: 'rescue-flood', alt: 'A green rescue helicopter lifting a cat on a rope from a flooded house roof', cap: 'Flood rescue' },
     ],
-    related: ['dinosaur-dig', 'pet-vet', 'horse-stables', 'kids-games-online-free'],
+    related: ['go-karts', 'dinosaur-dig', 'pet-vet', 'horse-stables'],
+  },
+
+  // ─────────────────────────────── Go-Karts
+  {
+    slug: 'go-karts', kind: 'game', name: 'Go-Karts', icon: '🏎️', play: 'karts',
+    title: 'Go-Karts: free kart racing game online for kids',
+    description: 'Race go-karts against Ziggy, Pip and Bongo on four tracks. Gas is automatic, so you just steer. Hit boost pads, grab coins and open new tracks. Free, for all ages.',
+    h1: 'Go-Karts',
+    lead: 'Pick your kart colour, line up on the grid and race three friends round the Fun Park tracks. The gas is automatic, so all you do is steer!',
+    hero: { img: 'karts', alt: 'Four go-karts racing round a curve on a grey track with a red and white kerb, trees and flowers on the grass' },
+    facts: [['Players', '1'], ['Where', '🎢 Fun Park (island 5)'], ['Tracks', '4'], ['Rivals', '🦊 🐰 🐼']],
+    genre: ['Racing'], players: [1, 1],
+    sections: [
+      { h: 'Just steer', html: `
+<p>Hold ◀ or ▶ in the bottom corners, tap the left or right side of the screen, or use the arrow keys. The grass slows you down, so stay on the grey road. Drive over the yellow ⚡ pads for a burst of speed, and pick up 🪙 coins on the way round. A mini map shows where everyone is.</p>` },
+      { h: 'Four tracks', html: `
+<ul>
+<li>🎡 <strong>Fun Park Loop:</strong> a friendly oval to learn on</li>
+<li>🏖️ <strong>Sandy Wiggle:</strong> a bendy road through the beach</li>
+<li>🥨 <strong>Pretzel Twist:</strong> a figure eight that crosses itself in the middle</li>
+<li>🏔️ <strong>Mountain Zigzag:</strong> hairpin after hairpin, over 2 laps</li>
+</ul>
+<p>Finish in the top three to open the next track. 1st place earns 3 stars.</p>` },
+      { h: 'For every age', html: `
+<p>On 🐣 Little mode a gentle hand keeps the kart on the road and the rivals take it easy. On 🚀 Pro the karts are faster and the rivals race hard. If you get stuck on the grass, your kart pops back onto the road.</p>` },
+    ],
+    gallery: [
+      { img: 'karts-menu', alt: 'The Fun Park Loop track with four karts on the starting grid and kart colour choices along the top', cap: 'Pick a colour and a track' },
+      { img: 'karts-peak', alt: 'Karts racing on the Mountain Zigzag hairpins', cap: 'Mountain hairpins' },
+    ],
+    related: ['rescue-heroes', 'hill-rally', 'banana-dash', 'kids-games-online-free'],
   },
 
   // ─────────────────────────────── Doodle Lab
@@ -926,12 +957,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '5'], ['Games', '23'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '5'], ['Games', '24'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Five islands, twenty-three games', html: `
+      { h: 'Five islands, twenty-four games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station, with go-karts, fishing, a theme park and sports on the way. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station and the 🏎️ kart track, with fishing, a theme park and sports on the way. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
