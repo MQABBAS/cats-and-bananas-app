@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 17 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 18 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '17 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '18 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -387,6 +387,43 @@ export const PAGES = [
       { img: 'squishy-play', alt: 'A pink squishy cat with a crown sitting on a blue mat, with small squishies on the wall shelves behind it', cap: 'Ready to squeeze' },
     ],
     related: ['banana-garden', 'my-home-designer', 'relaxing-games-online', 'doodle-lab'],
+  },
+
+  // ─────────────────────────────── Horse Stables
+  {
+    slug: 'horse-stables', kind: 'game', name: 'Horse Stables', icon: '🐴', play: 'stables',
+    title: 'Horse Stables: free horse care and riding game online',
+    description: 'Look after your own pony: brush, wash, feed and dress it up, then go on trail rides, jump at the horse show and race your friends. Free in your browser.',
+    h1: 'Horse Stables',
+    lead: 'Your very own pony is waiting in the red barn on Pony Meadows. Brush off the mud, wash it with bubbles, feed it apples and pick out its hooves. Then saddle up for trail rides, show jumping and pony races.',
+    hero: { img: 'stables', alt: 'A golden pony with a pink saddle, rainbow mane bows and a flower crown standing in a wooden stable beside a water bucket' },
+    facts: [['Players', '1'], ['Where', '🐴 Pony Meadows (island 4)'], ['Horses', '8 to collect, including a unicorn'], ['Rides', '4 trails, 3 show classes and a race']],
+    genre: ['Simulation', 'Casual'], players: [1, 1],
+    sections: [
+      { h: 'Look after your pony', html: `
+<ul>
+<li><strong>🪮 Brush:</strong> rub the brush over the mud spots until your pony sparkles.</li>
+<li><strong>🧽 Wash:</strong> scrub on lots of bubbles, then rinse them all off with the shower.</li>
+<li><strong>🍎 Feed:</strong> drag an apple, a carrot, some hay or oats to your pony's mouth. Every horse has a favourite food.</li>
+<li><strong>💧 Water</strong> from the bucket, <strong>🦶 pick out the hooves</strong> one by one, and tap its head for a 💕 pat and a happy neigh.</li>
+</ul>
+<p>Care is gentle: while you are away your pony gets a little hungry and muddy, but never ill or sad. Looking after it earns a few coins each day.</p>` },
+      { h: 'Dress it up', html: `
+<p>Open 🎀 <strong>Style</strong> to choose a saddle, a saddle pad with stars or hearts, a bridle (even a sparkly one), mane bows in pink, blue, yellow or rainbow, a flower crown, an ear bonnet, a big rosette or a cosy rug. Turn on 🪢 <strong>braids</strong> and give your horse its own name.</p>` },
+      { h: 'Eight horses to collect', html: `
+<p>Start with <strong>Biscuit</strong> the pony, then welcome Pip the Shetland pony, Toffee the bay, Misty the dapple grey, Patches the paint horse, Midnight, Sultan the Arabian and <strong>Sparkle the unicorn</strong> with a rainbow mane. Every horse has its own coat, markings and favourite food.</p>` },
+      { h: 'Trail rides', html: `
+<p>Ride through <strong>Banana Meadow</strong>, along <strong>Sunny Beach</strong>, past the <strong>Punjab Canal Fields</strong> and up the <strong>Snowy Peak Path</strong>. Tap to jump the logs and hay bales, splash through puddles, hold 🏇 GALLOP to go faster and collect apples and coins on the way. Bumping a log just stops you for a moment.</p>` },
+      { h: 'The horse show and the pony race', html: `
+<p>In <strong>show jumping</strong> you tap JUMP just before each fence. A clear round wins the 🥇 gold rosette; a knocked pole or a refusal adds 4 faults. There are three classes: Little Jumpers, Club Class and the Champion Cup. In <strong>✨ Best Turned Out</strong> the judge looks at how clean, well fed and smart your horse is.</p>
+<p>In the 🏁 <strong>Pony Race</strong> you race Clover, Dash and Ginger. Tap GALLOP in bursts, keep an eye on your puff bar, and jump the hurdles. On 🐣 Little mode your horse jumps by itself.</p>` },
+    ],
+    gallery: [
+      { img: 'stables-trail', alt: 'A cat riding a golden pony along a green meadow trail with logs, coins and an apple ahead', cap: 'A trail ride' },
+      { img: 'stables-show', alt: 'A cat on a pony at the horse show, with a red and white fence and a cheering crowd behind', cap: 'Show jumping' },
+      { img: 'stables-horses', alt: 'The horse chooser with eight horses including a black horse, a paint horse and a white unicorn', cap: 'Eight horses to collect' },
+    ],
+    related: ['squishy-studio', 'banana-garden', 'relaxing-games-online', 'kids-games-online-free'],
   },
 
   // ─────────────────────────────── Doodle Lab
@@ -736,12 +773,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '3'], ['Games', '16'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '4'], ['Games', '18'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Three islands, seventeen games', html: `
+      { h: 'Four islands, eighteen games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
