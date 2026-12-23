@@ -344,7 +344,7 @@ function allPages() {
   ${groups.filter(g => g[1].length).map(([h, ps]) => `<section><h2>${esc(h)}</h2><ul class="pill-list">${ps.map(p => `<li><a href="${p.slug}.html"><span aria-hidden="true">${p.icon}</span> ${esc(p.name)}</a></li>`).join('')}</ul></section>`).join('\n  ')}
   <section><h2>Help</h2><ul class="pill-list"><li><a href="../privacy.html">Privacy policy</a></li><li><a href="../support.html">Support</a></li><li><a href="${SITE.contact}">Contact</a></li></ul></section>
 </main>`;
-  return shell({ slug: 'all-pages', title: 'All pages | Cats and Bananas', description: 'A list of every page about Cats and Bananas: all 22 games, guides, story walkthroughs, Hill Rally cars, pets, Lahore places, food and Urdu phrases.', jsonld: [crumbsLd([[SITE.name, INFO_URL], ['All pages', pageUrl('all-pages')]])], body, ogAlt: HOME.hero.alt });
+  return shell({ slug: 'all-pages', title: 'All pages | Cats and Bananas', description: 'A list of every page about Cats and Bananas: all 23 games, guides, story walkthroughs, Hill Rally cars, pets, Lahore places, food and Urdu phrases.', jsonld: [crumbsLd([[SITE.name, INFO_URL], ['All pages', pageUrl('all-pages')]])], body, ogAlt: HOME.hero.alt });
 }
 
 // ── sitemap ──────────────────────────────────────────────────────────────────

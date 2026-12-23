@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 22 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 23 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '22 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '23 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -549,6 +549,36 @@ export const PAGES = [
     related: ['salon-dress-up', 'bakery-cafe', 'pet-vet', 'horse-stables'],
   },
 
+  // ─────────────────────────────── Rescue Heroes
+  {
+    slug: 'rescue-heroes', kind: 'game', name: 'Rescue Heroes', icon: '🚒', play: 'rescue',
+    title: 'Rescue Heroes: free fire engine game online for kids',
+    description: 'Join Banana Rescue: pick the fire engine, the ladder truck or the helicopter, spray out fires, help kittens down from trees and lift animals off flooded roofs. Free, for all ages.',
+    h1: 'Rescue Heroes',
+    lead: 'The radio crackles at Banana Rescue! Read the call, pick the right vehicle and race there with the lights flashing. Every pet gets home safe and happy.',
+    hero: { img: 'rescue', alt: 'A red fire engine spraying a long arc of water at a burning toy shop window while a puppy waits in another window' },
+    facts: [['Players', '1'], ['Where', '🎢 Fun Park (island 5)'], ['Vehicles', '🚒 🪜 🚁'], ['Ranks', 'Cadet to Chief']],
+    genre: ['Simulation', 'Action'], players: [1, 1],
+    sections: [
+      { h: 'Which vehicle do we need?', html: `
+<p>Each call tells you what's wrong. Smoke at the bakery? Take the 🚒 fire engine with its hose. A kitten up a tall tree? The 🪜 ladder truck. A river flood with animals on the roofs? Only the 🚁 rescue helicopter can help. Pick the wrong one and your team gives you a friendly hint.</p>` },
+      { h: 'Three kinds of rescue', html: `
+<ul>
+<li><strong>🔥 Fires:</strong> hold your finger on each flame to spray water. When the fire is out, tap the pet in the window to help it down the ladder.</li>
+<li><strong>🐱 Trees:</strong> hold the button to raise the ladder and let go when it reaches the kitten.</li>
+<li><strong>🌊 Floods:</strong> fly the helicopter over each roof, lower the rope and carry every animal to the safe hill.</li>
+</ul>
+<p>Nobody is ever hurt: the pets wait happily, and a slow rescue only costs a star.</p>` },
+      { h: 'From Cadet to Chief', html: `
+<p>Every rescue earns stars and coins and moves you up the ranks: 🔰 Cadet, ⛑️ Rescuer, 🦸 Hero, 🎖️ Captain and 🏅 Chief. On 🐣 Little mode the right vehicle glows and fires don't grow back; on 🚀 Pro there are more flames and the helicopter rope sways in the wind.</p>` },
+    ],
+    gallery: [
+      { img: 'rescue-tree', alt: 'A ladder truck with its ladder raised to a kitten up a big green tree', cap: 'Kitten up a tree' },
+      { img: 'rescue-flood', alt: 'A green rescue helicopter lifting a cat on a rope from a flooded house roof', cap: 'Flood rescue' },
+    ],
+    related: ['dinosaur-dig', 'pet-vet', 'horse-stables', 'kids-games-online-free'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -896,12 +926,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '4'], ['Games', '22'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '5'], ['Games', '23'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Four islands, twenty-two games', html: `
+      { h: 'Five islands, twenty-three games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station, with go-karts, fishing, a theme park and sports on the way. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
