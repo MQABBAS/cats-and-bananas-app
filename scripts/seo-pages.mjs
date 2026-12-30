@@ -26,7 +26,7 @@ export const SITE = {
 
 export const HOME = {
   title: 'Cats and Bananas: free online game for all ages',
-  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 25 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
+  description: 'Play Cats and Bananas free in your browser: a cosy cat adventure with 26 games, a walkable town, pets, gardening, building and racing. No chat, no accounts.',
   h1: 'Cats and Bananas',
   tagline: 'A free, cosy online game for all ages',
   lead: 'Make your own cat (or chicken, puppy, bunny and more), then explore <strong>Banana World</strong>: a story adventure, hill racing, building, gardening, a whole airport, party games for the family and a walkable town. It all plays free in your web browser on a phone, tablet or computer.',
@@ -48,7 +48,7 @@ export const HOME = {
 <p>Every game and level is open from the start, and everything is free to play in your browser. Extras like new rally cars, worlds and characters unlock with coins you earn by playing. There is no chat, no sign-up and no strangers: progress is saved on your own device, and party games are played together on one screen.</p>`,
   features: [
     ['📖', 'A story in three chapters', '13 levels across a forest, a beach, a starry mountain, the Moon and a land made of blocks.'],
-    ['🎮', '25 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
+    ['🎮', '26 games in one', 'Racing, running, puzzles, building, drawing, gardening, flying and party games.'],
     ['🚶', 'A town to walk around', 'Neighbours with their own days, a café, a pet den, a ferry and your own home.'],
     ['🐾', 'Pets that grow up', 'Feed, bath, brush and play with your pets until they are grown-ups, then golden.'],
     ['🏠', 'Decorate your home', 'Four rooms, nine furniture sets, wallpapers and floors.'],
@@ -640,6 +640,40 @@ export const PAGES = [
     related: ['go-karts', 'rescue-heroes', 'pet-vet', 'banana-garden'],
   },
 
+  // ─────────────────────────────── Paint Studio
+  {
+    slug: 'paint-studio', kind: 'game', name: 'Paint Studio', icon: '🖌️', play: 'artstudio',
+    title: 'Paint Studio: free drawing and painting game online for kids',
+    description: 'Draw anything you like with 14 brushes, any colour, stamps, stickers, shapes and 16 papers, then bring your picture to life or turn it into a jigsaw. Free, for all ages.',
+    h1: 'Paint Studio',
+    lead: 'A whole art studio in your pocket. Pick a brush, pick any colour and draw whatever you like, then save it, share it, make it dance or turn it into a jigsaw.',
+    hero: { img: 'artstudio', alt: 'A colourful cat colouring page filled in with a paint bucket, with rainbow lines, a heart stamp, a unicorn sticker and the brush tools down the side' },
+    facts: [['Players', '1'], ['Where', '🌴 Sunny Isle'], ['Brushes', '14, plus bucket, stamps and stickers'], ['Papers', '16 in 4 sizes']],
+    genre: ['Creative', 'Drawing'], players: [1, 1],
+    sections: [
+      { h: 'Brushes and colours', html: `
+<p>Choose from 14 brushes: a smooth pen, a scratchy pencil, a see-through marker, a waxy crayon, a bristly paintbrush, soft watercolour, a spray can, dusty chalk, sparkly glitter, a rainbow brush that changes colour as you draw, a glowing neon pen, a calligraphy nib that goes thick and thin, a pattern brush that paints hearts, stars or paw prints, and an eraser.</p>
+<p>There are 24 ready colours, a 🎲 surprise colour and a full colour chooser for any colour you can think of. Slide to make the brush bigger or smaller, or more see-through. You can also fill shapes with the 🪣 paint bucket, press ⭐ stamps and 🦄 stickers, draw lines, boxes, circles, stars, hearts and arrows, and write words in four fonts.</p>` },
+      { h: 'Papers and colouring pages', html: `
+<p>Paint on 16 kinds of paper: white, sketchbook, notebook lines, squared, dotted, brown paper, art canvas, watercolour paper, a chalkboard, black, pink or mint card, a blue sky, a sunset or a starry night. Pick landscape, portrait, square or a long banner.</p>
+<p>Or choose a colouring page (a cat, a house, a fish, flowers, a rocket, a butterfly, a castle or a pattern). The outlines stay on top while you colour, and the paint bucket fills each part neatly.</p>
+<p>Turn on 🦋 mirror, ❄️ 4-way mirror or 🔆 kaleidoscope, and one line becomes a butterfly or a snowflake. Made a mistake? Press ↩️ undo, as often as you like.</p>` },
+      { h: 'Do whatever you want with it', html: `
+<ul>
+<li>💾 <strong>Save it</strong> to your own gallery (up to 40 paintings per player), and open it again later to keep painting.</li>
+<li>✨ <strong>Bring it to life:</strong> your picture wobbles, bounces, dances, floats away on balloons, flips or has a party. You can cut it out from the paper too.</li>
+<li>🧩 <strong>Make a jigsaw</strong> from your own picture, with 6, 12 or 24 pieces.</li>
+<li>📤 <strong>Share or download</strong> it as a picture to print or keep.</li>
+</ul>
+<p>Your paintings stay on your device; nothing is uploaded. Whatever you were drawing is still there next time you open the studio.</p>` },
+    ],
+    gallery: [
+      { img: 'artstudio-life', alt: 'A painted cat picture dancing on the screen with confetti falling', cap: 'Bring it to life' },
+      { img: 'artstudio-paper', alt: 'The paper chooser with white paper, sketchbook, notebook, squared, dotted, brown paper, canvas and chalkboard', cap: 'Choose your paper' },
+    ],
+    related: ['doodle-lab', 'draw-and-guess', 'fishing-aquarium', 'banana-garden'],
+  },
+
   // ─────────────────────────────── Doodle Lab
   {
     slug: 'doodle-lab', kind: 'game', name: 'Doodle Lab', icon: '🎨', play: 'doodle',
@@ -987,12 +1021,12 @@ export const PAGES = [
     h1: 'Banana Island',
     lead: 'The sunny island at the heart of Cats and Bananas. Every building is a game: tap one to play. Cross the bridge to Sunny Isle or fly on to Sky Port for even more.',
     hero: { img: 'hub', alt: 'Banana Island seen from above, with game buildings, a pool with a water slide, a lighthouse and a hot-air balloon' },
-    facts: [['Islands', '5'], ['Games', '25'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
+    facts: [['Islands', '5'], ['Games', '26'], ['Players per device', 'Up to 4'], ['Daily challenge', 'Yes']],
     genre: ['Adventure', 'Casual'], players: [1, 4],
     sections: [
-      { h: 'Five islands, twenty-five games', html: `
+      { h: 'Five islands, twenty-six games', html: `
 <p>When you press ▶ Play you arrive on <strong>Banana Island</strong>. Along the paths stand the Story Tree for the 📖 Story Adventure, the 🏁 Hill Rally garage, the 🧱 Builder's Yard, the 🏃 Dash Track, the 🕹️ Minigame Arcade, 🧩 Block Pop, the 🎨 Doodle Lab and the 🎉 Party Pack tent. In the middle is the 🛄 Sky Port terminal.</p>
-<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess and 🏃 Obby Maker. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station and the 🏎️ kart track and the 🎣 fishing dock, with a theme park and sports on the way. Every building on every island is open from the start.</p>` },
+<p>Cross the bridge to <strong>🌴 Sunny Isle</strong> for the 🌱 Banana Garden, ✏️ Doodle Bridge, 🖍️ Draw & Guess, 🏃 Obby Maker and the 🖌️ Paint Studio. Go on to <strong>✈️ Sky Port</strong> for the airport terminal, the 🛠️ Plane Hangar, 🛫 Fly! and the 🗼 Control Tower, then over one more bridge to <strong>🐴 Pony Meadows</strong> for the Horse Stables, the Pet Vet clinic, the Banana Bakery, the Banana Salon and the Dino Museum. The fifth island, <strong>🎢 Fun Park</strong>, has the 🚒 Banana Rescue station and the 🏎️ kart track and the 🎣 fishing dock, with a theme park and sports on the way. Every building on every island is open from the start.</p>` },
       { h: 'Island life', html: `
 <p>The island is busy and cheerful: there is a swimming pool with a twisty water slide, a playground with swings, flower beds and butterflies, an ice-cream cart, friends playing beach ball, a kite on a string and a jumping dolphin. Planes tow banners across the sky and little sailing boats drift past.</p>` },
       { h: 'Banana Stars make the island grow', html: `
