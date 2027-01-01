@@ -297,6 +297,24 @@ The trains in Lahore become **real, rideable 3D trains**, built with **every gra
 
 **In total:** about 25–30 working sessions, shipped in 13 steps. After step 3D-2 the game is already "a 3D game" for players: the world is 3D and each game switches over as its step lands.
 
+### ⏱️ Time estimate for everything (updated with all the graphics requests)
+
+| Part | Sessions |
+|---|---|
+| 3D engine base, controls, cameras (drone, 360°), 3D/2D choice | 2–3 |
+| Graphics pipeline (section 2b): sky, scattering, volumetric clouds and fog, water shader, flow maps, ripples, reflections, AO, DOF, bloom, god rays, heat haze, motion blur, colour grading, textures, snow, WFC and noise tools, Verlet cloth, the 4 graphics levels | 8–12 |
+| Characters, including the detailed cat (sculpted shape, shell fur, faces, IK) and every other kind | 3–5 |
+| The 5 islands and My Home | 4–6 |
+| The 26 games in 3D (as well as keeping 2D) | 20–26 |
+| Theme Park Builder and Mini Sports (3D and 2D) | 2–3 |
+| Lahore: city, railway station, track, trains, Orange Line, careers | 6–8 |
+| Lahore's ~40 minigames | 6–10 |
+| Story mode (to be expanded by the user's Story plan) | 3–6 |
+| Performance on real iPhones, polish, App Store 2.0 | 3–4 |
+| **Total** | **about 57–83 sessions** |
+
+One session is about 3–5 hours of continuous building, testing and shipping, so the whole thing is roughly **200–350 hours of work**. Every step goes live on the website as soon as it's done, so the game improves the whole way.
+
 ---
 
 ## 6. Testing (every step)
