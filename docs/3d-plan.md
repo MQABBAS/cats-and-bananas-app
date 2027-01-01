@@ -9,7 +9,7 @@
 | Decision | Choice | Why |
 |---|---|---|
 | 3D engine | **Three.js** (MIT licence), shipped inside the app (no download from the internet) | The most used web 3D library. Works in the iPhone web view (WebGL 2). No build tools needed, which matches how the game is made today. |
-| Look | **Chunky, cute, low-poly cartoon**: soft round shapes, bright flat colours, thick outlines, soft shadows | Readable for small kids, fast on phones, and it can be **made in code** like today's art, so the app stays small. It's our own style, not copied from any game. |
+| Look | **Stylised PBR**: cute cartoon shapes and proportions with real materials and light (see section 2b); outlines optional | Readable for small kids, fast on phones, and it can be **made in code** like today's art, so the app stays small. It's our own style, not copied from any game. |
 | Models | Made in code from simple shapes (capsules, spheres, boxes, rounded extrusions), cached once | No big model files. The app grows by about 1–3 MB instead of hundreds. |
 | Characters | Cat, chicken, dog, bunny, panda, fox, parrot and people, each built from simple parts with code animation (walk, run, jump, sit, wave, dance, eat, ride, drive, swim) | Every hat, outfit and colour you already own carries over. |
 | Physics | Our own light physics for walking, jumping and karts; a small car-physics module for Hill Rally | No heavy physics engine needed. |
@@ -55,6 +55,78 @@ All in `js/three/` (new):
 - **Comfort:** no camera shake or head-bob for Little; a "reduce motion" switch; stable frame rate before fancy effects.
 
 **Performance targets:** a steady 60 fps on High for iPhone 12 and newer, and 30 fps or more on Low for iPhone 8 / iPad 6. No more than 150 draw calls per frame, and about 300 MB of memory at most.
+
+---
+
+## 2b. Graphics features the user asked for (recorded, not built yet)
+
+Every item below is part of the 3D plan. **Nothing here is built until the user says go.** Heavy effects go in the higher graphics levels so phones stay smooth. The art style becomes **"stylised PBR"**: cute cartoon shapes and proportions, lit with real, physically based materials and light (toon outlines become optional).
+
+### 🌍 World and terrain
+| Feature | How it's used |
+|---|---|
+| Procedural noise, fractal noise | Shapes the ground, rocks, clouds, water, grass colour and wear, so nothing looks copy-pasted |
+| Terrain displacement | Hills, beaches, riverbanks and the Hill Rally mountains raised from noise maps |
+| Procedural snow | Snow that builds up on upward-facing surfaces (roofs, trees, ground) in winter and on Snowy Peak, and melts away |
+| Procedural instancing, instancing | Thousands of grass tufts, flowers, trees, rocks, fences and crowd people drawn cheaply |
+| Wind animations | Grass, trees, palms, flags, kites, washing lines and hair sway with the wind |
+| Surface imperfections | Scratches, dirt, smudges and wear on materials, so surfaces look real |
+| Track decals | Tyre marks, skid marks and footprints left on the road, sand, mud and snow |
+
+### ☀️ Light and atmosphere
+| Feature | How it's used |
+|---|---|
+| Golden hour light | A warm, low sun at sunrise and sunset, with long soft shadows |
+| HDRI lighting | Sky-based light so objects pick up the colours of the sky around them |
+| Soft shadows, contact shadows | Soft sun shadows, plus small dark shadows where things touch the ground |
+| Rim light | A bright outline of light on characters so they stand out from the background |
+| Volumetric light, volumetric fog | God rays through trees and windows, morning mist, fog over water and in valleys |
+| Aerial perspective | Distant hills and buildings fade into the blue-grey air |
+| Cloud layer | Real 3D clouds that drift, cast shadows and change with the weather |
+| Emissive bloom | Glowing lamps, neon, screens, Food Street lights and fireworks |
+| Planar reflection | Real mirror-like reflections in the pool, lakes, puddles, shiny floors and the aquarium glass |
+
+### 🎨 Materials
+| Feature | How it's used |
+|---|---|
+| PBR materials, PBR textures | Real-looking metal, wood, plastic, fabric, glass, fur and water (made in code, so the download stays small) |
+| Normal maps | Fine detail (bricks, bark, fabric weave, fur) without extra shapes |
+| Subdivision | Smooth, rounded characters and objects up close; simpler versions far away |
+| Subsurface scattering | Soft light glowing through skin, ears, leaves, petals and wax |
+
+### 🐱 Characters
+| Feature | How it's used |
+|---|---|
+| Proportions | Carefully set, friendly cartoon proportions for every kind (cat, dog, bunny, people…) |
+| Hair cards | Layered strips for hair, manes, tails and fur tufts that move |
+| Corneal reflection | A shiny highlight in the eyes that makes characters look alive |
+| Blend shapes | Faces that smile, blink, laugh, look surprised, and mouths that move when talking |
+| Inverse kinematics | Feet planted properly on hills and steps, hands reaching for things, riders sitting on horses |
+| Cloth simulation | Capes, dupattas, skirts, flags, sails and curtains that flow and flutter |
+
+### 🚗 Physics and motion
+| Feature | How it's used |
+|---|---|
+| Suspension physics | Karts, rally cars, fire engines and rickshaws bounce and lean on their springs |
+| Particle system, particle physics | Dust, sparks, splashes, smoke, leaves, snowflakes, confetti and bubbles that fall, bounce and blow in the wind |
+| Motion blur | A speed feel in karts, rally and Fly! (off in Little and with reduce-motion) |
+
+### 🎥 Camera and finishing
+| Feature | How it's used |
+|---|---|
+| Drone camera | Zoom out and the camera lifts up into a drone view over the world; zoom in and it swoops back down to the player |
+| 360° view | An option that slowly circles all the way round the player or a place, so you can see everything |
+| Colour grading | A film-like colour look for each time of day, season, island and city (warm Lahore evenings, cool winter mornings) |
+
+### Graphics levels
+| Level | What's on |
+|---|---|
+| **Low** | Basic PBR, a simple sky, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
+| **Medium** | Everything in Low, plus normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals and procedural snow |
+| **High** | Everything in Medium, plus HDRI, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, aerial perspective and surface imperfections |
+| **Ultra** (new phones and computers) | Everything in High, plus motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
+
+The 2D version is unchanged by all this.
 
 ---
 
