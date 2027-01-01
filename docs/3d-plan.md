@@ -80,6 +80,7 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | HDRI lighting | Sky-based light so objects pick up the colours of the sky around them |
 | HDRI sky | A real, detailed sky dome you can see (not just flat colour): a sunny morning, golden evening, stormy monsoon, snowy winter and a starry night, blended smoothly through the day and used for the lighting and reflections too |
 | Soft shadows, contact shadows | Soft sun shadows, plus small dark shadows where things touch the ground |
+| Ambient occlusion | Soft natural darkening in corners, under furniture, between bricks and leaves, under cars and trains and in narrow Lahore lanes, so objects look grounded and solid. Baked into buildings and props where they don't move, plus screen-space AO on higher levels |
 | Rim light | A bright outline of light on characters so they stand out from the background |
 | Volumetric light, volumetric fog | God rays through trees and windows, morning mist, fog over water and in valleys |
 | Aerial perspective | Distant hills and buildings fade into the blue-grey air |
@@ -124,14 +125,15 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 |---|---|
 | Drone camera | Zoom out and the camera lifts up into a drone view over the world; zoom in and it swoops back down to the player |
 | 360° view | An option that slowly circles all the way round the player or a place, so you can see everything |
+| Depth of field | A soft blur on things far away or very close while what matters stays sharp: talking to someone, the 360° view, cutscenes, close-ups in the salon, bakery and vet, photo mode (with a focus slider), and a miniature "tiny world" look in the drone camera. Never during fast driving or while you need to see clearly |
 | Colour grading | A film-like colour look for each time of day, season, island and city (warm Lahore evenings, cool winter mornings) |
 
 ### Graphics levels
 | Level | What's on |
 |---|---|
-| **Low** | Basic PBR, the HDRI sky (low resolution), a simple water shader, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
-| **Medium** | Everything in Low, plus normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
-| **High** | Everything in Medium, plus full HDRI lighting, the full water shader (foam, caustics, refraction), high-resolution textures, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
+| **Low** | Basic PBR, baked ambient occlusion, the HDRI sky (low resolution), a simple water shader, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
+| **Medium** | Everything in Low, plus simple depth of field in cutscenes and photo mode, normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
+| **High** | Everything in Medium, plus screen-space ambient occlusion, full depth of field, full HDRI lighting, the full water shader (foam, caustics, refraction), high-resolution textures, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
 | **Ultra** (new phones and computers) | Everything in High, plus camera and per-object motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
 
 The 2D version is unchanged by all this.
