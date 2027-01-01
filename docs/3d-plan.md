@@ -85,6 +85,9 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Cloud layer | Real 3D clouds that drift, cast shadows and change with the weather |
 | Emissive bloom | Glowing lamps, neon, screens, Food Street lights and fireworks |
 | Planar reflection | Real mirror-like reflections in the pool, lakes, puddles, shiny floors and the aquarium glass |
+| God rays | Beams of sunlight streaming through trees, clouds, windows, station canopies and mosque arches, and sun shafts under the sea |
+| Heat haze distortion | Air that wobbles over hot roads in a Lahore summer, above railway tracks, behind jet and train engines, over barbecues, tandoors and fires |
+| Ripple simulation | Real ripples in water: raindrops in puddles, fish jumping, the fishing float, footsteps in the shallows, boats and ducks leaving wakes, and the pool when someone jumps in |
 
 ### 🎨 Materials
 | Feature | How it's used |
@@ -109,7 +112,9 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 |---|---|
 | Suspension physics | Karts, rally cars, fire engines and rickshaws bounce and lean on their springs |
 | Particle system, particle physics | Dust, sparks, splashes, smoke, leaves, snowflakes, confetti and bubbles that fall, bounce and blow in the wind |
-| Motion blur | A speed feel in karts, rally and Fly! (off in Little and with reduce-motion) |
+| Motion blur (camera) | A speed feel when the camera moves fast in karts, rally, trains and Fly! |
+| Per-object motion blur | Only fast things blur: spinning wheels, a kart zooming past, a swinging bat, a train rushing through, propellers, while everything else stays sharp |
+| | Both are off in Little mode and with reduce-motion |
 
 ### 🎥 Camera and finishing
 | Feature | How it's used |
@@ -122,9 +127,9 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Level | What's on |
 |---|---|
 | **Low** | Basic PBR, a simple sky, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
-| **Medium** | Everything in Low, plus normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals and procedural snow |
-| **High** | Everything in Medium, plus HDRI, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, aerial perspective and surface imperfections |
-| **Ultra** (new phones and computers) | Everything in High, plus motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
+| **Medium** | Everything in Low, plus normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
+| **High** | Everything in Medium, plus HDRI, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
+| **Ultra** (new phones and computers) | Everything in High, plus camera and per-object motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
 
 The 2D version is unchanged by all this.
 
@@ -172,7 +177,10 @@ The trains in Lahore become **real, rideable 3D trains**, built with **every gra
 - **Effects:**
   - exhaust smoke and heat shimmer (particle system);
   - sparks from the brakes, and dust kicked up on the ballast;
-  - headlight beams in fog (volumetric light and fog);
+  - headlight beams in fog (volumetric light and fog), and god rays through the station canopies;
+  - heat haze above the rails and behind the diesel engines in summer;
+  - ripples in the platform puddles as the train rumbles past;
+  - per-object motion blur on the spinning wheels and on trains rushing through;
   - glowing windows at night (emissive bloom);
   - reflections in the platform puddles after the monsoon (planar reflection).
 - **Inside the carriage:**
