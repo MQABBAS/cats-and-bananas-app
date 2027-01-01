@@ -78,13 +78,15 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 |---|---|
 | Golden hour light | A warm, low sun at sunrise and sunset, with long soft shadows |
 | HDRI lighting | Sky-based light so objects pick up the colours of the sky around them |
+| HDRI sky | A real, detailed sky dome you can see (not just flat colour): a sunny morning, golden evening, stormy monsoon, snowy winter and a starry night, blended smoothly through the day and used for the lighting and reflections too |
 | Soft shadows, contact shadows | Soft sun shadows, plus small dark shadows where things touch the ground |
 | Rim light | A bright outline of light on characters so they stand out from the background |
 | Volumetric light, volumetric fog | God rays through trees and windows, morning mist, fog over water and in valleys |
 | Aerial perspective | Distant hills and buildings fade into the blue-grey air |
 | Cloud layer | Real 3D clouds that drift, cast shadows and change with the weather |
 | Emissive bloom | Glowing lamps, neon, screens, Food Street lights and fireworks |
-| Planar reflection | Real mirror-like reflections in the pool, lakes, puddles, shiny floors and the aquarium glass |
+| Water shader | One proper water material for the sea, lagoons, rivers, the Ravi, canals, fountains, pools, puddles and the aquarium: moving waves, foam at shores and around objects, see-through shallows and deep colour further out, sparkles in the sun, caustic light patterns on the pool floor and sea bed, refraction, and the ripple simulation and planar reflections on top |
+| Planar reflection | Real mirror-like reflections in the pool, lakes, the sea near the shore, canals, puddles, shiny floors, station platforms, car paint and the aquarium glass |
 | God rays | Beams of sunlight streaming through trees, clouds, windows, station canopies and mosque arches, and sun shafts under the sea |
 | Heat haze distortion | Air that wobbles over hot roads in a Lahore summer, above railway tracks, behind jet and train engines, over barbecues, tandoors and fires |
 | Ripple simulation | Real ripples in water: raindrops in puddles, fish jumping, the fishing float, footsteps in the shallows, boats and ducks leaving wakes, and the pool when someone jumps in |
@@ -96,6 +98,7 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Normal maps | Fine detail (bricks, bark, fabric weave, fur) without extra shapes |
 | Subdivision | Smooth, rounded characters and objects up close; simpler versions far away |
 | Subsurface scattering | Soft light glowing through skin, ears, leaves, petals and wax |
+| Textures | A full texture set for every surface: grass, sand, soil, rock, snow, brick, wood, tiles, marble, metal, rust, fabric, fur, paint and glass. Each has colour, normal, roughness and wear maps, mostly **made in code** (procedural) so the download stays small, with an optional small pack of real photo-based textures for the Ultra level. They tile without visible repeats (mixed with noise) and stay sharp up close. |
 
 ### 🐱 Characters
 | Feature | How it's used |
@@ -126,9 +129,9 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 ### Graphics levels
 | Level | What's on |
 |---|---|
-| **Low** | Basic PBR, a simple sky, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
+| **Low** | Basic PBR, the HDRI sky (low resolution), a simple water shader, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
 | **Medium** | Everything in Low, plus normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
-| **High** | Everything in Medium, plus HDRI, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
+| **High** | Everything in Medium, plus full HDRI lighting, the full water shader (foam, caustics, refraction), high-resolution textures, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
 | **Ultra** (new phones and computers) | Everything in High, plus camera and per-object motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
 
 The 2D version is unchanged by all this.
