@@ -67,7 +67,9 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 |---|---|
 | Procedural noise, fractal noise | Shapes the ground, rocks, clouds, water, grass colour and wear, so nothing looks copy-pasted |
 | Terrain displacement | Hills, beaches, riverbanks and the Hill Rally mountains raised from noise maps |
-| Procedural snow | Snow that builds up on upward-facing surfaces (roofs, trees, ground) in winter and on Snowy Peak, and melts away |
+| Wave function collapse | Builds varied places from small tiles that fit together by rules: village layouts, Lahore's winding lanes and rooftops, caves, castle rooms, gardens, obby and story level sections. Seeded, so the same seed always gives the same place, and every place is checked so it can be walked from start to end |
+| Domain warping | Noise bent by more noise, for natural swirly shapes: coastlines, river bends, mountain ridges, marble and wood grain, clouds and lava-lamp-style magic effects |
+| Procedural snow, slope-based snow | Snow that builds up on upward-facing surfaces (roofs, trees, ground) in winter and on Snowy Peak, and melts away. **Slope-based:** thick on flat ground and gentle slopes, thin on steep ones, none on cliffs, with drifts in sheltered corners and on the windward side |
 | Procedural instancing, instancing | Thousands of grass tufts, flowers, trees, rocks, fences and crowd people drawn cheaply |
 | Wind animations | Grass, trees, palms, flags, kites, washing lines and hair sway with the wind |
 | Surface imperfections | Scratches, dirt, smudges and wear on materials, so surfaces look real |
@@ -77,6 +79,8 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Feature | How it's used |
 |---|---|
 | Golden hour light | A warm, low sun at sunrise and sunset, with long soft shadows |
+| Blue hour lighting | The calm deep-blue time just before sunrise and after sunset: soft shadowless light, city lights coming on, windows glowing, Food Street lighting up |
+| Alpenglow | The pink-orange glow on snowy mountain tops just after sunset and before sunrise, on Snowy Peak, the Hill Rally mountains and the story's high levels |
 | HDRI lighting | Sky-based light so objects pick up the colours of the sky around them |
 | HDRI sky | A real, detailed sky dome you can see (not just flat colour): a sunny morning, golden evening, stormy monsoon, snowy winter and a starry night, blended smoothly through the day and used for the lighting and reflections too |
 | Soft shadows, contact shadows | Soft sun shadows, plus small dark shadows where things touch the ground |
@@ -84,8 +88,10 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Rim light | A bright outline of light on characters so they stand out from the background |
 | Volumetric light, volumetric fog | God rays through trees and windows, morning mist, fog over water and in valleys |
 | Aerial perspective | Distant hills and buildings fade into the blue-grey air |
-| Cloud layer | Real 3D clouds that drift, cast shadows and change with the weather |
+| Atmospheric scattering | A physically correct sky: blue by day, orange and pink near the horizon at sunrise and sunset, deep colours at dusk, haze near the ground, all worked out from the sun's position and matching the HDRI sky |
+| Cloud layer, volumetric clouds | Real 3D volumetric clouds with depth: fluffy cumulus, thin high wisps, tall monsoon storm towers, that drift, cast shadows, glow at sunset and that you can fly through in Fly! |
 | Emissive bloom | Glowing lamps, neon, screens, Food Street lights and fireworks |
+| Flow maps | Water that actually flows the right way: rivers running downhill and around rocks, the canals, waterfalls, fountains, streams after rain and the Ravi's slow current; also used for moving lava in the story, drifting fog and flowing hair |
 | Water shader | One proper water material for the sea, lagoons, rivers, the Ravi, canals, fountains, pools, puddles and the aquarium: moving waves, foam at shores and around objects, see-through shallows and deep colour further out, sparkles in the sun, caustic light patterns on the pool floor and sea bed, refraction, and the ripple simulation and planar reflections on top |
 | Planar reflection | Real mirror-like reflections in the pool, lakes, the sea near the shore, canals, puddles, shiny floors, station platforms, car paint and the aquarium glass |
 | God rays | Beams of sunlight streaming through trees, clouds, windows, station canopies and mosque arches, and sun shafts under the sea |
@@ -109,7 +115,7 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Corneal reflection | A shiny highlight in the eyes that makes characters look alive |
 | Blend shapes | Faces that smile, blink, laugh, look surprised, and mouths that move when talking |
 | Inverse kinematics | Feet planted properly on hills and steps, hands reaching for things, riders sitting on horses |
-| Cloth simulation | Capes, dupattas, skirts, flags, sails and curtains that flow and flutter |
+| Cloth simulation (Verlet cloth) | Capes, dupattas, skirts, flags, sails, kites' tails, curtains and washing lines that flow and flutter, made with Verlet cloth (points joined by springy links), which is fast enough for phones, reacts to wind and bumps into the character's body |
 
 ### 🚗 Physics and motion
 | Feature | How it's used |
@@ -125,6 +131,7 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 |---|---|
 | Drone camera | Zoom out and the camera lifts up into a drone view over the world; zoom in and it swoops back down to the player |
 | 360° view | An option that slowly circles all the way round the player or a place, so you can see everything |
+| Telephoto compression | A long-lens camera look that pulls far things closer, so the Minar, a mountain, the moon or a train feel huge behind the player. Used in cutscenes, the drone camera, the 360° view and photo mode |
 | Depth of field | A soft blur on things far away or very close while what matters stays sharp: talking to someone, the 360° view, cutscenes, close-ups in the salon, bakery and vet, photo mode (with a focus slider), and a miniature "tiny world" look in the drone camera. Never during fast driving or while you need to see clearly |
 | Colour grading | A film-like colour look for each time of day, season, island and city (warm Lahore evenings, cool winter mornings) |
 
@@ -132,8 +139,8 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 | Level | What's on |
 |---|---|
 | **Low** | Basic PBR, baked ambient occlusion, the HDRI sky (low resolution), a simple water shader, a soft sun shadow, instancing, a light particle system, colour grading. For older phones. |
-| **Medium** | Everything in Low, plus simple depth of field in cutscenes and photo mode, normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
-| **High** | Everything in Medium, plus screen-space ambient occlusion, full depth of field, full HDRI lighting, the full water shader (foam, caustics, refraction), high-resolution textures, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
+| **Medium** | Everything in Low, plus blue hour, alpenglow, slope-based snow, telephoto camera, simple depth of field in cutscenes and photo mode, normal maps, contact shadows, rim light, wind, a cloud layer, golden hour, bloom, track decals, procedural snow and simple ripples |
+| **High** | Everything in Medium, plus volumetric clouds, atmospheric scattering, flow maps, Verlet cloth, screen-space ambient occlusion, full depth of field, full HDRI lighting, the full water shader (foam, caustics, refraction), high-resolution textures, planar reflections, subsurface scattering, hair cards, cloth, volumetric light and fog, god rays, heat haze, full ripple simulation, aerial perspective and surface imperfections |
 | **Ultra** (new phones and computers) | Everything in High, plus camera and per-object motion blur, higher shadow and reflection quality, more particles and the highest draw distance |
 
 The 2D version is unchanged by all this.
@@ -216,7 +223,7 @@ The trains in Lahore become **real, rideable 3D trains**, built with **every gra
 
 | # | Game | In 3D | Rules |
 |---|---|---|---|
-| 1 | 📖 Story Adventure | A 3D platform adventure: run, jump and collect through each level's world, with the story scenes done as 3D cutscenes | Levels rebuilt as 3D paths using the same story and order |
+| 1 | 📖 Story Adventure | A 3D platform adventure: run, jump and collect through each level's world, with the story scenes done as 3D cutscenes. **The user will give a fuller Story plan later; this row gets replaced by it.** Its worlds use all the section 2b features, especially wave function collapse, domain warping, flow maps, volumetric clouds, alpenglow and telephoto shots | Levels rebuilt as 3D paths using the same story and order (to be expanded) |
 | 2 | 🏁 Hill Rally | 3D hills with a side-following camera (the classic feel) or a chase camera; real suspension bounce; flips and wheelies | Physics kept, then tuned |
 | 3 | 🧱 Build World | Real 3D block building (place, paint, stack), then walk inside what you built | New |
 | 4 | 🏃 Banana Dash | 3D runner: three lanes, jump and slide, worlds flying past | Kept |
