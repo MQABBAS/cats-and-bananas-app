@@ -1,0 +1,149 @@
+# 🧊 Cats and Bananas 3D: the full plan
+
+**The goal:** the whole game, every island, all 26 games and Lahore, becomes a real 3D game you can walk, drive, fly and play in. It should still run smoothly on an ordinary iPhone, stay small to download, stay kid-safe, and keep every save.
+
+---
+
+## 1. The big decisions
+
+| Decision | Choice | Why |
+|---|---|---|
+| 3D engine | **Three.js** (MIT licence), shipped inside the app (no download from the internet) | The most used web 3D library. Works in the iPhone web view (WebGL 2). No build tools needed, which matches how the game is made today. |
+| Look | **Chunky, cute, low-poly cartoon**: soft round shapes, bright flat colours, thick outlines, soft shadows | Readable for small kids, fast on phones, and it can be **made in code** like today's art, so the app stays small. It's our own style, not copied from any game. |
+| Models | Made in code from simple shapes (capsules, spheres, boxes, rounded extrusions), cached once | No big model files. The app grows by about 1–3 MB instead of hundreds. |
+| Characters | Cat, chicken, dog, bunny, panda, fox, parrot and people, each built from simple parts with code animation (walk, run, jump, sit, wave, dance, eat, ride, drive, swim) | Every hat, outfit and colour you already own carries over. |
+| Physics | Our own light physics for walking, jumping and karts; a small car-physics module for Hill Rally | No heavy physics engine needed. |
+| Game rules | **Kept.** Almost every game already has its rules in a separate file (`Karts.js`, `Fishing.js`, `Rescue.js`, `Bakery.js`, `js/sim/` …). Only the *drawing* changes. | Much less risk: the games already work and are already tested. |
+| Menus and buttons | **Kept** as they are (the HUD, panels, phone), drawn over the 3D view | Big, clear, tested buttons stay the same. |
+| Saves | **Kept.** Same save data, nothing lost | Players keep coins, pets, stars, paintings and progress. |
+| Old 2D version | Kept as **"Classic 2D"** in Settings, for very old devices and anyone who prefers it. Chosen automatically if a device can't run 3D. | Nobody gets locked out. It can be removed later once 3D is proven. |
+| iPhone | Ships as **version 2.0**, an app update, after the 3D versions are live and tested on the website | The build under review now stays untouched. |
+
+---
+
+## 2. The 3D engine (built first)
+
+All in `js/three/` (new):
+
+- **Renderer:** one shared WebGL view under the HUD. Handles resizing, the phone notch, and pausing when the app is in the background. When iOS takes the graphics away (this happens), it rebuilds the scene.
+- **Camera rig:** a friendly third-person camera that follows the player, never goes inside walls, and can't spin wildly. Plus modes for driving, flying, top-down (puzzles), side-on (platform games), first person (fishing rod, baking bench) and cutscenes.
+- **Controls:** a thumb joystick and tap-to-walk on phones, WASD/arrows on computers, and game controllers. One "action" button. Pinch to zoom, two fingers to turn the camera.
+- **Look:** a toon shader (flat colour bands plus an outline), soft real-time sun shadow, sky with sun and moon, fog, day/night, weather (rain, snow, the Lahore monsoon), water that ripples, particles (sparkles, splashes, confetti, smoke), bloom on lights.
+- **Kit of parts:** rounded boxes, capsules, trees, palms, flowers, fences, lamps, roads, houses, shop fronts, stalls, water, bridges; each built once and reused (instancing), so a whole island can have thousands of plants and still be fast.
+- **Characters:** `Char3D` builds any hero or pet from the save (kind, colours, pattern, hat, outfit, accessories). Animations are done in code: walk, run, jump, fall, swim, sit, ride, drive, wave, cheer, dance, eat, sleep.
+- **Picking:** tap anything in 3D (a fish, a customer, a block, a door).
+- **Graphics levels:** **Low / Medium / High**, set automatically from a quick speed test and changeable in Settings (shadows, draw distance, particles, resolution).
+- **Comfort:** no camera shake or head-bob for Little; a "reduce motion" switch; stable frame rate before fancy effects.
+
+**Performance targets:** a steady 60 fps on High for iPhone 12 and newer, and 30 fps or more on Low for iPhone 8 / iPad 6. No more than 150 draw calls per frame, and about 300 MB of memory at most.
+
+---
+
+## 3. The world in 3D
+
+### 🏝️ The islands become one connected 3D world
+Today each island is a picture with buildings on it. In 3D:
+- **Banana Island, Sunny Isle, Sky Port, Pony Meadows and Fun Park** become real 3D islands joined by bridges, with a ferry and planes. You walk, run, ride a bike or scooter, swim at the beach and jump on trampolines.
+- Every game is a **real building with a door**. Walk in to play, and when you come out you're standing at the same door.
+- **Decorations come alive:** the pool with the twisty slide, the playground, the balloon, the rainbow, the dolphins, kites, the airshow planes, the Ferris wheel.
+- **Banana Stars still grow the island:** the fountain, lighthouse, golden statue and fireworks appear in 3D.
+- **The phone, favourites, the daily challenge, All Games and fast travel** all still work, and quick play is still one tap.
+
+### 🏠 My Home in 3D
+The house designer becomes a walk-through 3D house. You place furniture in 3D, hang your **Paint Studio** pictures on the walls, and your pets roam.
+
+### 🇵🇰 Lahore in 3D
+The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden balconies, the Fort and the mosque (visited respectfully, outside only), Food Street at night with lights, rickshaws and truck-art buses you can ride, kites in the sky and the Orange Line train. The careers, missions, phrases and minigames move across with it. The city's map data and the sim (`js/sim/`, `js/world/data/`) already work without any drawing, so the 3D view sits on top of them.
+
+---
+
+## 4. Every game in 3D
+
+"Rules kept" means the existing rules file is reused and only the view is new.
+
+| # | Game | In 3D | Rules |
+|---|---|---|---|
+| 1 | 📖 Story Adventure | A 3D platform adventure: run, jump and collect through each level's world, with the story scenes done as 3D cutscenes | Levels rebuilt as 3D paths using the same story and order |
+| 2 | 🏁 Hill Rally | 3D hills with a side-following camera (the classic feel) or a chase camera; real suspension bounce; flips and wheelies | Physics kept, then tuned |
+| 3 | 🧱 Build World | Real 3D block building (place, paint, stack), then walk inside what you built | New |
+| 4 | 🏃 Banana Dash | 3D runner: three lanes, jump and slide, worlds flying past | Kept |
+| 5 | 🧩 Block Pop | 3D chunky blocks that pop with bounce and sparkle, in a top-down camera | Kept |
+| 6 | 🎉 Party Pack | Each party game as a 3D mini-arena for 1–4 players on one screen | Kept |
+| 7 | 🕹️ Minigame Arcade | Walk into a 3D arcade; each cabinet is a 3D minigame | Kept |
+| 8 | 🎨 Doodle Lab | Draw a car or a hat, then it is **puffed up into 3D** and drives or is worn in 3D | Drawing kept, 3D shape new |
+| 9 | 🧸 Squishy Studio | Squeeze, stretch and decorate soft 3D toys | View new |
+| 10 | 🌱 Banana Garden | A 3D garden: dig, plant, water, watch plants grow, seasons | Kept |
+| 11 | ✏️ Doodle Bridge | Draw a bridge and 3D vehicles drive over it | Kept |
+| 12 | 🖍️ Draw & Guess | A 3D party room around a big easel | Kept |
+| 13 | 🏃 Obby Maker | Build and play obstacle courses in 3D (the game that gains the most) | Rebuilt in 3D |
+| 14 | 🐴 Horse Stables | Groom, feed, and **ride in 3D** through meadows and jumps | Kept |
+| 15 | 🐾 Pet Vet | A 3D clinic: check, clean, bandage and brush pets | Kept |
+| 16 | 🧁 Bakery & Café | A 3D kitchen and café counter; serve customers | Kept |
+| 17 | 💇 Salon & Dress-up | 3D hair styling and outfits on 3D characters, with the same respectful hijab options | Kept |
+| 18 | 🦕 Dinosaur Dig | Brush and dig in 3D sand, build a skeleton, 3D museum | Kept |
+| 19 | 🚒 Rescue Heroes | Drive the fire engine through the town, spray fires, raise the ladder, fly the helicopter | Kept |
+| 20 | 🏎️ Go-Karts | Proper 3D kart racing with a chase camera, boost pads and 4 tracks | Kept (the 2D track shape becomes the 3D road) |
+| 21 | 🎣 Fishing & Aquarium | Cast from a 3D dock, then a 3D aquarium with swimming fish | Kept |
+| 22 | 🖌️ Paint Studio | Paint at an easel in a 3D studio, plus a new **paint a 3D model** mode (a mug, a T-shirt, a kite, your plane); pictures hang in your 3D home | Drawing kept |
+| 23 | 🛄 Sky Port Terminal | Walk a 3D airport: check-in, security, café, shop, gate | Kept |
+| 24 | 🛠️ Plane Hangar | Build and paint your plane in 3D | Kept |
+| 25 | 🛫 Fly! | Fly your own plane in 3D over all the islands and to the world cities | Rebuilt in 3D |
+| 26 | 🗼 Control Tower | A 3D airfield seen from the tower | Kept |
+| + | 🎡 Theme Park Builder (new) | **Built in 3D from the start:** place rides, paths and stalls, then ride them | New |
+| + | 🏅 Mini Sports (new) | **Built in 3D from the start:** football, basketball, tennis, bowling, golf | New |
+| + | Lahore minigames (about 40) | Chai, jalebi, kites, cricket, tonga, metro, polo, kabaddi, careers and the rest | Kept, redone as 3D scenes in groups |
+
+---
+
+## 5. Build order (every step goes live on the website when it's done)
+
+| Step | What | Rough time |
+|---|---|---|
+| **3D-0 Engine** | Three.js in, renderer, camera, controls, toon look, kit of parts, graphics levels, the 2D/3D switch, test tools | 1 long session |
+| **3D-1 Characters** | All hero and pet kinds in 3D, hats and outfits, animations, 3D Character Studio | 1 session |
+| **3D-2 Banana Island** | The first 3D island, with doors into every game (they open in 2D until converted), the phone, stars, the daily challenge | 1–2 sessions |
+| **3D-3 All islands** | Sunny Isle, Sky Port, Pony Meadows, Fun Park, bridges, ferry, My Home | 1–2 sessions |
+| **3D-4 Racing and driving** | Go-Karts, Hill Rally, Banana Dash, Rescue Heroes | 2 sessions |
+| **3D-5 Animals and caring** | Horse Stables (riding), Pet Vet, Fishing & Aquarium, Banana Garden | 2 sessions |
+| **3D-6 Shops and making** | Bakery, Salon, Dinosaur Dig, Squishy Studio, Paint Studio 3D, Doodle Lab 3D | 2 sessions |
+| **3D-7 Building and puzzles** | Build World, Obby Maker, Doodle Bridge, Block Pop | 2 sessions |
+| **3D-8 Sky Port** | Terminal, Hangar, Fly! over the 3D world, Control Tower | 2 sessions |
+| **3D-9 Party and story** | Party Pack, Arcade, Draw & Guess, Story Adventure | 2–3 sessions |
+| **3D-10 New games** | 🎡 Theme Park Builder and 🏅 Mini Sports, built straight in 3D | 2 sessions |
+| **3D-11 Lahore** | The 3D city, rides, careers, then the minigames in groups | 3–4 sessions |
+| **3D-12 Polish and 2.0** | Performance on real iPhones, accessibility, new App Store screenshots and video, submit **version 2.0** | 1–2 sessions |
+
+**In total:** about 25–30 working sessions, shipped in 13 steps. After step 3D-2 the game is already "a 3D game" for players: the world is 3D and each game switches over as its step lands.
+
+---
+
+## 6. Testing (every step)
+
+- **Node tests:** the existing rules tests keep passing (the rules don't change).
+- **Playwright bots** in a real browser with WebGL: walk the 3D world to every door, play each converted game to the end, and check the frame rate, the 2D fallback and that there are no console errors, at phone and computer sizes and in Little, Explorer and Pro.
+- **Save test:** an old save opens in 3D with everything kept.
+- **Performance test:** frame time and memory on Low, Medium and High; iOS losing the graphics and getting them back.
+- **Screenshots** sent after every step, and live on the website to try.
+- **Before 2.0:** a TestFlight check on a real older iPhone and a new one.
+
+---
+
+## 7. Risks and how we handle them
+
+| Risk | Plan |
+|---|---|
+| Slow on older phones | Automatic Low/Medium/High, instancing, the shadow only near the player, and the Classic 2D fallback |
+| iOS drops the 3D graphics in the background | Rebuild the scene automatically when it comes back |
+| Motion sickness for small kids | A calm camera, no shake in Little, the reduce-motion switch, and an option for a slower camera |
+| Bigger download | Art made in code; the app grows by about 1–3 MB |
+| Bugs in games that work today | The rules files are reused, the bots test every game, each game switches to 3D only once it passes, and the 2D version stays available |
+| App Review for 2.0 | Same content and kids rules; still no ads during play and no chat; only the look changes |
+| It's a very big job | Shipped step by step, so the game is always working and getting better |
+
+---
+
+## 8. What stays exactly the same
+- Kid safety: no chat, no strangers, no ads during play, none for Little.
+- Every game's rules, coins, stars, unlocks and saves.
+- The culture rules (visit-only mosque, cotton kite strings, no real brands or logos).
+- Free on the website; the App Store gets it as the 2.0 update.
