@@ -146,6 +146,55 @@ The house designer becomes a walk-through 3D house. You place furniture in 3D, h
 ### 🇵🇰 Lahore in 3D
 The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden balconies, the Fort and the mosque (visited respectfully, outside only), Food Street at night with lights, rickshaws and truck-art buses you can ride, kites in the sky and the Orange Line train. The careers, missions, phrases and minigames move across with it. The city's map data and the sim (`js/sim/`, `js/world/data/`) already work without any drawing, so the 3D view sits on top of them.
 
+### 🚆 Lahore trains: real trains, a proper station and proper track (user request)
+
+The trains in Lahore become **real, rideable 3D trains**, built with **every graphics feature in section 2b**. Recorded only: nothing is built until the user says go.
+
+**🏛️ The railway station** (a grand old red-brick station with towers and arches, *inspired by* Lahore's historic station: our own design, no real logos or railway branding)
+- **Outside:** a forecourt with rickshaws, taxis and tongas dropping people off, a clock tower, porters in red shirts, fruit and chai stalls.
+- **Inside the main hall:** ticket windows, a departures board (Urdu and English), benches, a waiting room, a bookstall, and a tea stall with steam.
+- **Platforms:** 4–6 long platforms with covered canopies on iron pillars, platform numbers, a footbridge over the tracks, water coolers, benches, luggage trolleys, pigeons.
+- **People:** crowds of travellers (instancing), families with luggage, a station master with a whistle and flag, a ticket checker, vendors walking along the train windows.
+- **Sound:** announcements in Urdu and English, whistles, the horn, the clack of wheels, the busy crowd.
+
+**🛤️ The track** (built properly, not painted on the ground)
+- **Rails:** real rail shapes in shiny worn steel (PBR metal with a polished top), on **wooden and concrete sleepers**, sitting on a **stone ballast bed**, all made from procedural instancing.
+- **Junctions and points** that visibly switch, crossings, buffer stops at the platform ends.
+- **Signals** (coloured lights and semaphore arms) that change as trains come and go.
+- **Level crossings** with barriers, bells and flashing lights, with rickshaws and cars waiting.
+- **Embankments, cuttings and bridges** over the canal and the Ravi, raised with terrain displacement.
+- **Wear:** oil stains, rust, dust and weeds between sleepers (surface imperfections, track decals, fractal noise).
+- **Lines going somewhere:** out of the city through fields and villages, so a ride feels like a real journey.
+
+**🚂 The trains**
+- **Diesel locomotives** in bright, made-up liveries (green and cream, red and yellow), plus passenger carriages of different classes, a dining car and a goods train with wagons.
+- **Rolling properly:** the carriages sit on bogies with **suspension physics**, so they sway, lean on curves and bump over points; the couplings stretch and squash as the train starts and stops.
+- **Effects:**
+  - exhaust smoke and heat shimmer (particle system);
+  - sparks from the brakes, and dust kicked up on the ballast;
+  - headlight beams in fog (volumetric light and fog);
+  - glowing windows at night (emissive bloom);
+  - reflections in the platform puddles after the monsoon (planar reflection).
+- **Inside the carriage:**
+  - seats, luggage racks and fans, with passengers to chat with;
+  - a chai seller walking the aisle;
+  - out of the window: fields, villages, canals and sunsets sliding past, with golden hour, aerial perspective, the cloud layer and wind in the crops.
+- **Riding:**
+  - buy a ticket at the window (say "Ek ticket, please!");
+  - find your platform and carriage, get on, then ride and get off at another station;
+  - a timetable, with trains that arrive and leave on time (mostly!);
+  - optionally, drive the locomotive yourself as a fun driving game: speed, braking at stations and obeying signals. It stays kid-safe: no crashes, and trains always stop safely.
+- **Cameras:**
+  - the **drone camera** follows the train from above as you zoom out;
+  - **360° view** slowly circles the station or the moving train;
+  - plus views from the window and the driver's cab.
+
+**🚇 The Orange Line metro** also becomes a proper 3D elevated metro: a raised concrete viaduct, modern stations with lifts and escalators, platform screen doors and sleek electric trains. It gets the same effects, with reflections on the shiny floors and bloom on the station lights.
+
+**Graphics levels:** on Low, the train and station keep the basic PBR, shadows, smoke and colour grade. On High and Ultra they get everything: volumetric light in the station hall, reflections, cloth flags and the station master's flag, subsurface scattering on people, hair cards and motion blur at speed.
+
+**Culture and safety:** no real railway names or logos; the design is kind and accurate to Lahore; kids are always safe (no one on the tracks, barriers at crossings).
+
 ---
 
 ## 4. Every game in 3D
@@ -201,7 +250,7 @@ The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden
 | **3D-8 Sky Port** | Terminal, Hangar, Fly! over the 3D world, Control Tower | 2 sessions |
 | **3D-9 Party and story** | Party Pack, Arcade, Draw & Guess, Story Adventure | 2–3 sessions |
 | **3D-10 New games** | 🎡 Theme Park Builder and 🏅 Mini Sports, built straight in 3D | 2 sessions |
-| **3D-11 Lahore** | The 3D city, rides, careers, then the minigames in groups | 3–4 sessions |
+| **3D-11 Lahore** | The 3D city, **the railway station, track and real trains**, the Orange Line, rides, careers, then the minigames in groups | 3–4 sessions |
 | **3D-12 Polish and 2.0** | Performance on real iPhones, accessibility, new App Store screenshots and video, submit **version 2.0** | 1–2 sessions |
 
 **In total:** about 25–30 working sessions, shipped in 13 steps. After step 3D-2 the game is already "a 3D game" for players: the world is 3D and each game switches over as its step lands.
