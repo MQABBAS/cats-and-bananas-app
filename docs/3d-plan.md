@@ -315,6 +315,28 @@ The trains in Lahore become **real, rideable 3D trains**, built with **every gra
 
 One session is about 3–5 hours of continuous building, testing and shipping, so the whole thing is roughly **200–350 hours of work**. Every step goes live on the website as soon as it's done, so the game improves the whole way.
 
+### 🗓️ Phase timeline (at about 1 session a day, 5 days a week)
+
+| Phase | What | Sessions | Finished by (from start) |
+|---|---|---|---|
+| P1 | 3D engine, cameras (drone, 360°), controls, 3D/2D choice | 2–3 | week 1 |
+| P2 | Graphics pipeline: every effect in section 2b, and the Low/Medium/High/Ultra levels | 8–12 | week 3 |
+| P3 | Characters, including the detailed cat | 3–5 | week 4 |
+| P4 | 3D islands and My Home (**the game now feels 3D**) | 4–6 | week 5–6 |
+| P5 | Racing: Hill Rally, Go-Karts, Banana Dash, Rescue Heroes | 4–5 | week 7 |
+| P6 | Animals: Stables, Vet, Fishing, Garden | 3–4 | week 8 |
+| P7 | Shops and making: Bakery, Salon, Dino Dig, Squishy, Paint Studio, Doodle Lab | 4–5 | week 9–10 |
+| P8 | Building and puzzles: Build World, Obby, Doodle Bridge, Block Pop | 3–4 | week 11 |
+| P9 | Sky Port: Terminal, Hangar, Fly!, Tower | 3–4 | week 12 |
+| P10 | Party and arcade: Party Pack, Arcade, Draw & Guess | 2–3 | week 13 |
+| P11 | New games: Theme Park Builder, Mini Sports | 2–3 | week 13–14 |
+| P12 | Lahore: city, station, track, trains, Orange Line, careers | 6–8 | week 15–16 |
+| P13 | Lahore's ~40 minigames | 6–10 | week 17–18 |
+| P14 | Story mode (after the user's Story plan) | 3–6 | week 19 |
+| P15 | Real-iPhone performance, polish, App Store 2.0 | 3–4 | **week 20** |
+
+At about 2 sessions a day, the same phases take **about 10–12 weeks**.
+
 ---
 
 ## 6. Testing (every step)
