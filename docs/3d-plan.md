@@ -145,6 +145,28 @@ Every item below is part of the 3D plan. **Nothing here is built until the user 
 
 The 2D version is unchanged by all this.
 
+### 🐱 The cat (the main hero), its own detailed look
+
+The cat is the face of the game, so it gets extra care on top of everything above:
+
+| Feature | How it's used on the cat |
+|---|---|
+| Sculpted geometry | A properly sculpted cat body and head, not simple blocks: round cheeks, a soft muzzle, a tummy, paw pads, ear shapes with an inner fold, a tail that tapers, all with cute cartoon proportions. A smooth, subdivided version is used up close, with lighter versions further away |
+| Shell fur | Real-looking soft fur made from many thin see-through layers ("shells") over the body. It's fluffy on the cheeks, chest and tail, short on the nose and paws, moves in the wind, gets pressed down where the cat is touched or wearing a hat, and gets ruffled after a roll or a jump. Fewer layers on lower graphics levels |
+| Procedural textures | The coat patterns are made in code from your cat's choices: tabby stripes, calico patches, tuxedo, spots, ginger, grey, black, white, and the golden variant. Each pattern follows the body's shape, with paler fur underneath, freckles on the nose and pink paw pads. This keeps every colour and pattern you already chose |
+| Neon lighting | The cat's fur and eyes pick up coloured neon light in the night scenes (Food Street, the arcade, the theme park, city signs), with pink, blue and green glows on the fur edges |
+| Wet reflection | When it rains or the cat splashes through water, the fur looks damp and darker, then dries; the cat is reflected in wet streets, puddles and shiny floors, with neon colours shimmering in the wet ground |
+| Volumetric fog | The cat walks through soft fog and mist: misty mornings, rainy neon nights and spooky (but friendly) story levels, with light beams around the cat |
+
+**It also uses** corneal reflections in the eyes, blend-shape faces (blinks, smiles, surprise, meows), whiskers that twitch, rim light to make the fur edge glow, subsurface scattering in the ears (pink when the sun is behind them), inverse kinematics on stairs and slopes, and Verlet cloth for capes and outfits.
+
+**The same methods** are used for the other animals (dog, bunny, panda, fox, pets, horses) with their own fur length and shapes.
+
+**Graphics levels:**
+- **Low:** sculpted shape, procedural patterns and a simple fur edge.
+- **Medium:** shell fur with fewer layers, plus wet look and neon.
+- **High and Ultra:** full shell fur, wet reflections, volumetric fog and everything else.
+
 ---
 
 ## 3. The world in 3D
