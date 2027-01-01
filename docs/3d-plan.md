@@ -16,8 +16,26 @@
 | Game rules | **Kept.** Almost every game already has its rules in a separate file (`Karts.js`, `Fishing.js`, `Rescue.js`, `Bakery.js`, `js/sim/` …). Only the *drawing* changes. | Much less risk: the games already work and are already tested. |
 | Menus and buttons | **Kept** as they are (the HUD, panels, phone), drawn over the 3D view | Big, clear, tested buttons stay the same. |
 | Saves | **Kept.** Same save data, nothing lost | Players keep coins, pets, stars, paintings and progress. |
-| Old 2D version | Kept as **"Classic 2D"** in Settings, for very old devices and anyone who prefers it. Chosen automatically if a device can't run 3D. | Nobody gets locked out. It can be removed later once 3D is proven. |
+| 2D or 3D | **Players choose.** Both versions stay, permanently. See section 1b. | Some players love the cosy 2D look, some want 3D. Nobody is forced. |
 | iPhone | Ships as **version 2.0**, an app update, after the 3D versions are live and tested on the website | The build under review now stays untouched. |
+
+---
+
+## 1b. Play in 3D or 2D: the player chooses
+
+Both the 2D game (as it is today) and the new 3D game stay **complete, permanent choices**, not a fallback.
+
+- **First time you open the game** (or after the update), a big friendly choice: **🧊 Play in 3D** or **🖼️ Play in 2D**, each with a little moving preview. Little mode shows pictures only, no reading.
+- **Switch any time:**
+  - in ⚙️ Settings and on the 📱 Phone (**View: 3D / 2D**);
+  - a **2D ⇄ 3D** button on the hub top bar;
+  - on each game's card: **▶ Play in 3D** or **▶ Play in 2D**, so you can play karts in 3D but Block Pop in 2D.
+- **Remembers your choice** for each player profile, and for each game if you pick per game.
+- **Same progress in both:** coins, stars, pets, unlocks, paintings and saves are shared. Switching mid-way loses nothing; you come back at the same door or place.
+- **Old or slow devices** start in 2D automatically (3D can still be tried); if 3D runs badly, the game offers to switch.
+- **How this stays easy to keep up:** each game's rules live in one shared file, with a **2D view** and a **3D view** on top of the same rules. A fix or new feature in the rules reaches both views at once.
+- **New games** (🎡 Theme Park Builder, 🏅 Mini Sports and anything later) are made with both views.
+- **Tests:** every bot runs each game in both 2D and 3D, and checks that switching keeps the save identical.
 
 ---
 
@@ -32,6 +50,7 @@ All in `js/three/` (new):
 - **Kit of parts:** rounded boxes, capsules, trees, palms, flowers, fences, lamps, roads, houses, shop fronts, stalls, water, bridges; each built once and reused (instancing), so a whole island can have thousands of plants and still be fast.
 - **Characters:** `Char3D` builds any hero or pet from the save (kind, colours, pattern, hat, outfit, accessories). Animations are done in code: walk, run, jump, fall, swim, sit, ride, drive, wave, cheer, dance, eat, sleep.
 - **Picking:** tap anything in 3D (a fish, a customer, a block, a door).
+- **The 2D/3D switch:** `Nav` opens a game's 3D view or 2D view from the player's choice; both views share the game's rules and the save.
 - **Graphics levels:** **Low / Medium / High**, set automatically from a quick speed test and changeable in Settings (shadows, draw distance, particles, resolution).
 - **Comfort:** no camera shake or head-bob for Little; a "reduce motion" switch; stable frame rate before fancy effects.
 
@@ -89,8 +108,8 @@ The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden
 | 24 | 🛠️ Plane Hangar | Build and paint your plane in 3D | Kept |
 | 25 | 🛫 Fly! | Fly your own plane in 3D over all the islands and to the world cities | Rebuilt in 3D |
 | 26 | 🗼 Control Tower | A 3D airfield seen from the tower | Kept |
-| + | 🎡 Theme Park Builder (new) | **Built in 3D from the start:** place rides, paths and stalls, then ride them | New |
-| + | 🏅 Mini Sports (new) | **Built in 3D from the start:** football, basketball, tennis, bowling, golf | New |
+| + | 🎡 Theme Park Builder (new) | **Built with 3D and 2D views from the start:** place rides, paths and stalls, then ride them | New |
+| + | 🏅 Mini Sports (new) | **Built with 3D and 2D views from the start:** football, basketball, tennis, bowling, golf | New |
 | + | Lahore minigames (about 40) | Chai, jalebi, kites, cricket, tonga, metro, polo, kabaddi, careers and the rest | Kept, redone as 3D scenes in groups |
 
 ---
@@ -99,7 +118,7 @@ The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden
 
 | Step | What | Rough time |
 |---|---|---|
-| **3D-0 Engine** | Three.js in, renderer, camera, controls, toon look, kit of parts, graphics levels, the 2D/3D switch, test tools | 1 long session |
+| **3D-0 Engine** | Three.js in, renderer, camera, controls, toon look, kit of parts, graphics levels, the **3D/2D choice screen and switches**, test tools | 1 long session |
 | **3D-1 Characters** | All hero and pet kinds in 3D, hats and outfits, animations, 3D Character Studio | 1 session |
 | **3D-2 Banana Island** | The first 3D island, with doors into every game (they open in 2D until converted), the phone, stars, the daily challenge | 1–2 sessions |
 | **3D-3 All islands** | Sunny Isle, Sky Port, Pony Meadows, Fun Park, bridges, ferry, My Home | 1–2 sessions |
@@ -132,11 +151,11 @@ The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden
 
 | Risk | Plan |
 |---|---|
-| Slow on older phones | Automatic Low/Medium/High, instancing, the shadow only near the player, and the Classic 2D fallback |
+| Slow on older phones | Automatic Low/Medium/High, instancing, the shadow only near the player, and starting in 2D on old devices |
 | iOS drops the 3D graphics in the background | Rebuild the scene automatically when it comes back |
 | Motion sickness for small kids | A calm camera, no shake in Little, the reduce-motion switch, and an option for a slower camera |
 | Bigger download | Art made in code; the app grows by about 1–3 MB |
-| Bugs in games that work today | The rules files are reused, the bots test every game, each game switches to 3D only once it passes, and the 2D version stays available |
+| Bugs in games that work today | The rules files are reused, the bots test every game in both views, and the 2D version always stays |
 | App Review for 2.0 | Same content and kids rules; still no ads during play and no chat; only the look changes |
 | It's a very big job | Shipped step by step, so the game is always working and getting better |
 
@@ -146,4 +165,5 @@ The walkable city becomes 3D streets: the Walled City lanes, havelis with wooden
 - Kid safety: no chat, no strangers, no ads during play, none for Little.
 - Every game's rules, coins, stars, unlocks and saves.
 - The culture rules (visit-only mosque, cotton kite strings, no real brands or logos).
+- The full 2D game, as a choice for anyone who prefers it.
 - Free on the website; the App Store gets it as the 2.0 update.
